@@ -33,6 +33,7 @@
     "from": "From",
     "units": "Units",
     "insideView": "Inside View",
+    "partnerSite": "Project website",
     "availableNow": "Available now",
     "delivered": "Delivered — sold out",
     "availableOf": "{available} of {units}"
@@ -470,6 +471,14 @@
         "European construction standards"
       ]
     },
+    "hillyard-grove": {
+      "tagline": "31 private pool villas in Mae Nam — partner project",
+      "description": "An estate of 31 pool villas on a hillside above Mae Nam: 1–5 bedrooms, a clubhouse with gym, spa garden and café. First villas in December 2027. Sold in partnership with the developer.",
+      "type": "Pool villas",
+      "priceFrom": "฿6.9M · $212,000",
+      "location": "Mae Nam, Koh Samui",
+      "partnerUrl": "https://hgsamui.com/en"
+    },
     "harmony-life-oasis": {
       "tagline": "53 Villas in Plai Laem — Tropical Oasis",
       "description": "A tropical oasis of 53 villas in Plai Laem, most with sea views, in layouts from 1 to 4 bedrooms — for investors and for island living.",
@@ -517,7 +526,8 @@
     "Coming Soon": "Coming Soon",
     "Under Construction": "Under Construction",
     "Sold Out": "Sold Out",
-    "Ready": "Built, in rental"
+    "Ready": "Built, in rental",
+    "Partner": "Partnership"
   },
   "stickyCta": {
     "text": "Considering an investment on Koh Samui?",

@@ -35,7 +35,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, slug } = await params
   const raw = getProjectBySlug(slug)
-  if (!raw || raw.hidden) return {}
+  if (!raw || raw.hidden || raw.partnerUrl) return {}
 
   if (slug === 'solaya-residence' && hasLocale(lang)) {
     const c = SOLAYA_COPY[lang]
@@ -82,6 +82,8 @@ export default async function ProjectPage({
   if (!rawProject) notFound()
   // Projekt wygaszony: nigdy go nie pokazujemy, stare linki trafiają na listę projektów.
   if (rawProject.hidden) redirect(`/${lang}/#projects`)
+  // Projekt partnerski: pełna oferta jest na stronie partnera.
+  if (rawProject.partnerUrl) redirect(localizeProject(rawProject, await getDictionary(lang)).partnerUrl ?? rawProject.partnerUrl)
 
   // SOLAYA uses a dedicated, full bespoke sales page (12 sections) instead of
   // the generic project template.
@@ -126,6 +128,7 @@ export default async function ProjectPage({
     'Coming Soon': 'bg-white/90 text-gold border-gold/30',
     'Under Construction': 'bg-white/90 text-blue-700 border-blue-400/30',
     'Sold Out': 'bg-white/90 text-ink border-ink/10',
+    'Partner': 'bg-white/90 text-gold border-gold/30',
   }
 
   // Oasis: 30/20/30/15/5 (potwierdzone przez Roberta 29.09.2026).

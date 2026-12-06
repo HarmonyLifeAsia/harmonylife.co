@@ -13,7 +13,7 @@ import FounderSection from '../_components/FounderSection'
 import TestimonialsCarousel from '../_components/TestimonialsCarousel'
 import ContactForm from '../_components/ContactForm'
 import NewsletterSection from '../_components/NewsletterSection'
-import { visibleProjects } from '../_data/projects'
+import { visibleProjects, partnerProjects } from '../_data/projects'
 import { CONTACT_EMAIL } from '../_data/site'
 import { localizedAlternates, OG_LOCALE } from '../_i18n/seo'
 
@@ -67,16 +67,19 @@ export default async function HomePage({
           {/* Available now — shown first */}
           <p className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-6">{dict.projects.availableNow}</p>
           <div className="grid gap-6">
-            {visibleProjects
-              .filter((p) => p.status !== 'Sold Out')
-              .sort((a, b) => {
-                const order = ['harmony-life-oasis', 'harmony-life-one', 'harmony-life-hill-2']
-                const ia = order.indexOf(a.slug), ib = order.indexOf(b.slug)
-                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
-              })
-              .map((project, i) => (
-                <ProjectCard key={project.slug} project={project} index={i} lang={lang} />
-              ))}
+            {[
+              ...visibleProjects
+                .filter((p) => p.status !== 'Sold Out')
+                .sort((a, b) => {
+                  const order = ['harmony-life-oasis', 'harmony-life-one', 'harmony-life-hill-2']
+                  const ia = order.indexOf(a.slug), ib = order.indexOf(b.slug)
+                  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
+                }),
+              // Projekty partnerskie zawsze na końcu listy „Dostępne teraz”.
+              ...partnerProjects,
+            ].map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} lang={lang} />
+            ))}
           </div>
           {/* Delivered / sold out — proof, shown below */}
           {visibleProjects.some((p) => p.status === 'Sold Out') && (

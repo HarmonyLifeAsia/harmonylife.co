@@ -20,6 +20,7 @@ export function localizeProject(project: Project, dict: ContentDict): Project {
     type: c.type ?? project.type,
     priceFrom: c.priceFrom ?? project.priceFrom,
     promoNote: c.promoNote ?? project.promoNote,
+    partnerUrl: c.partnerUrl ?? project.partnerUrl,
     location: c.location ?? project.location,
     landArea: c.landArea ?? project.landArea,
     poolSize: c.poolSize ?? project.poolSize,

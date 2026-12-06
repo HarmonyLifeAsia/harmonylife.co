@@ -33,6 +33,7 @@
     "from": "Od",
     "units": "Jednostki",
     "insideView": "Widok wnętrza",
+    "partnerSite": "Strona projektu",
     "availableNow": "Dostępne teraz",
     "delivered": "Zrealizowane — wyprzedane",
     "availableOf": "{available} z {units}"
@@ -470,6 +471,14 @@
         "Europejskie standardy budowlane"
       ]
     },
+    "hillyard-grove": {
+      "tagline": "31 willi z prywatnym basenem w Mae Nam — projekt partnerski",
+      "description": "Osiedle 31 willi z basenem na wzgórzu nad Mae Nam: 1–5 sypialni, clubhouse z siłownią, ogrodem spa i kawiarnią. Pierwsze wille w grudniu 2027. Sprzedajemy je we współpracy z deweloperem.",
+      "type": "Wille z basenem",
+      "priceFrom": "฿6,9 mln · $212 000",
+      "location": "Mae Nam, Koh Samui",
+      "partnerUrl": "https://hgsamui.com/pl"
+    },
     "harmony-life-oasis": {
       "tagline": "53 wille w Plai Laem — tropikalna oaza",
       "description": "Tropikalna oaza 53 willi w Plai Laem, w większości z widokiem na morze, w układach od 1 do 4 sypialni — dla inwestorów i do życia na wyspie.",
@@ -517,7 +526,8 @@
     "Coming Soon": "Wkrótce",
     "Under Construction": "W budowie",
     "Sold Out": "Sprzedane",
-    "Ready": "Gotowe, w najmie"
+    "Ready": "Gotowe, w najmie",
+    "Partner": "Partnerstwo"
   },
   "stickyCta": {
     "text": "Rozważasz inwestycję na Koh Samui?",

@@ -12,7 +12,7 @@ export interface Project {
   area: string
   landArea: string
   poolSize: string
-  status: 'Selling' | 'Coming Soon' | 'Under Construction' | 'Sold Out' | 'Ready'
+  status: 'Selling' | 'Coming Soon' | 'Under Construction' | 'Sold Out' | 'Ready' | 'Partner'
   location: string
   features: string[]
   accentColor: string
@@ -31,6 +31,7 @@ export interface Project {
   available?: number // units currently for sale (shown as "3 of 10" next to units)
   promoNote?: string // short promotion line under the price on cards and partner pages (localized via projectContent)
   hidden?: boolean // phased out: kept in data, never shown; lists, sitemap and partners skip it, its page redirects to the projects list
+  partnerUrl?: string // partner project sold in cooperation: the card links to this site (localized via projectContent), no subpage here; left out of the counter, sitemap and partner pages
 }
 
 export const projects: Project[] = [
@@ -284,10 +285,52 @@ export const projects: Project[] = [
     offer: 'https://panel.harmonylife.asia/p/SOLV/units',
     hidden: true,
   },
+  {
+    // Projekt partnerski (6.12.2026): Hillyard Grove, deweloper Banyan Grove Development, Mae Nam.
+    // Dane z repo HGSamui (data/villa-types.ts i słownik strony hgsamui.com). Karta prowadzi na
+    // hgsamui.com; bez podstrony, licznika, mapy strony i programu partnerskiego (partnerUrl).
+    // Kwota USD przeliczona kursem z kart Oasis i One (ok. 32,5 THB) [DO SPRAWDZENIA].
+    slug: 'hillyard-grove',
+    name: 'Hillyard Grove',
+    tagline: '31 private pool villas in Mae Nam — partner project',
+    description: 'An estate of 31 pool villas on a hillside above Mae Nam: 1–5 bedrooms, a clubhouse with gym, spa garden and café. First villas in December 2027. Sold in partnership with the developer.',
+    longDescription: 'Hillyard Grove is a private estate of 31 pool villas on a quiet hillside above Mae Nam, Koh Samui. Four villa types from 105 to 350 m², each with its own pool, plus a clubhouse with a gym, spa garden and healthy café. Owners can live in the villa, rent it out themselves or place it in a shared rental pool. Harmony Life sells the project in partnership with the developer; the full offer is on hgsamui.com.',
+    type: 'Pool villas',
+    bedrooms: '1–5',
+    bathrooms: '—',
+    priceFrom: '฿6.9M · $212,000',
+    units: 31,
+    area: '105–350 m²',
+    landArea: '250–550 m²',
+    poolSize: 'Private pool',
+    status: 'Partner',
+    location: 'Mae Nam, Koh Samui',
+    features: [
+      'Private pool at every villa',
+      'Clubhouse: gym, spa garden, healthy café',
+      '1–5 bedroom layouts',
+      '105–350 m² living areas',
+      'Shared rental pool option',
+      '5–20 min to beaches, airport and hospital',
+    ],
+    accentColor: '#C9A876',
+    gradientFrom: '#2a3a2a',
+    gradientTo: '#1a2e1a',
+    thumbnail: '/images/projects/hillyard-grove/osiedle-zmierzch.webp',
+    images: [
+      '/images/projects/hillyard-grove/osiedle-zmierzch.webp',
+      '/images/projects/hillyard-grove/frangipani-z-lotu.webp',
+      '/images/projects/hillyard-grove/cassia-basen-wieczor.webp',
+      '/images/projects/hillyard-grove/payom-salon.webp',
+    ],
+    partnerUrl: 'https://hgsamui.com/en',
+  },
 ]
 
-// Projects shown in lists, the sitemap and partner pages (hidden ones stay reachable by URL).
-export const visibleProjects: Project[] = projects.filter((p) => !p.hidden)
+// Our own projects shown in lists, the sitemap and partner pages (hidden ones stay reachable by URL).
+export const visibleProjects: Project[] = projects.filter((p) => !p.hidden && !p.partnerUrl)
+// Partner projects: only on the home page, after our own projects.
+export const partnerProjects: Project[] = projects.filter((p) => !p.hidden && !!p.partnerUrl)
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)

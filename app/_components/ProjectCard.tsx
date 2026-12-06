@@ -19,6 +19,7 @@ const statusColors = {
   'Coming Soon': 'bg-white/90 text-gold border-gold/30',
   'Under Construction': 'bg-white/90 text-blue-700 border-blue-400/30',
   'Sold Out': 'bg-white/90 text-ink border-ink/10',
+  'Partner': 'bg-white/90 text-gold border-gold/30',
 }
 
 export default function ProjectCard({ project: rawProject, index, lang }: ProjectCardProps) {
@@ -34,7 +35,12 @@ export default function ProjectCard({ project: rawProject, index, lang }: Projec
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="group h-full"
     >
-      <Link href={`/${lang}/projects/${project.slug}`} className="block cursor-pointer h-full">
+      <Link
+        href={project.partnerUrl ?? `/${lang}/projects/${project.slug}`}
+        target={project.partnerUrl ? '_blank' : undefined}
+        rel={project.partnerUrl ? 'noopener noreferrer' : undefined}
+        className="block cursor-pointer h-full"
+      >
         <div className="relative h-full flex flex-col md:flex-row bg-surface shadow-card border border-gold/15 rounded-lg overflow-hidden hover:border-gold/30 transition-all duration-500 hover:shadow-lift">
           <div className="relative h-56 md:h-auto md:w-[42%] md:shrink-0 overflow-hidden">
             <Image
@@ -99,7 +105,7 @@ export default function ProjectCard({ project: rawProject, index, lang }: Projec
 
             <div className="mt-4 flex items-center justify-between">
               <span className="text-xs text-gold group-hover:text-gold transition-colors duration-200 flex items-center gap-1.5">
-                {t.viewDetails}
+                {project.partnerUrl ? t.partnerSite : t.viewDetails}
                 <svg className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
