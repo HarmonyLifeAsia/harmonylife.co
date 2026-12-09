@@ -62,16 +62,7 @@ export default function OasisMedia({ o, cf, promo, lang }: { o: Record<string, s
               <VillaQuickContact
                 villaName={o[v.nameKey]}
                 offerUrl={OASIS_OFFER_URL}
-                labels={{
-                  downloadOffer: o.downloadOffer,
-                  quickContact: o.quickContact,
-                  quickContactDesc: o.quickContactDesc,
-                  name: cf.name,
-                  email: cf.email,
-                  phone: cf.phone,
-                  submit: cf.submit,
-                  privacy: cf.privacy,
-                }}
+                downloadOffer={o.downloadOffer}
               />
             </div>
           ))}

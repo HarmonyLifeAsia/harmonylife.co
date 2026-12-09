@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { OASIS_OFFER_URL, type OasisVilla } from '../_data/oasis'
 import { OASIS_COPY, type OasisLocale } from '../_data/oasisContent'
 import { SOLAYA_COPY } from '../_data/solayaContent'
-import { CALENDLY_URL } from '../_data/site'
 
 // Sekcje strony Oasis przeniesione z prezentacji Canva (treści: oasisContent.ts).
 // Zespół, doświadczenie i 3 kroki są wspólne dla marki — bierzemy je z SOLAYA_COPY.
@@ -197,7 +196,7 @@ export function OasisLocationTimes({ lang }: { lang: OasisLocale }) {
 }
 
 // Zamknięcie strony: zespół + doświadczenie, 3 kroki, CTA, dane dewelopera.
-export function OasisClosing({ lang, consultLabel }: { lang: OasisLocale; consultLabel: string }) {
+export function OasisClosing({ lang, consultLabel, consultHref }: { lang: OasisLocale; consultLabel: string; consultHref: string }) {
   const c = OASIS_COPY[lang]
   const s = SOLAYA_COPY[lang]
   return (
@@ -237,7 +236,7 @@ export function OasisClosing({ lang, consultLabel }: { lang: OasisLocale; consul
         </div>
         <div className="flex flex-col sm:flex-row gap-3">
           <a
-            href={CALENDLY_URL}
+            href={consultHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center bg-btn text-btn-text px-7 py-3.5 text-sm font-medium tracking-wider hover:bg-btn-hover transition-colors rounded-md"

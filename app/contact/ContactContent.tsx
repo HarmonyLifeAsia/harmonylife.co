@@ -1,12 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import ContactForm from '../_components/ContactForm'
+import WhatsAppContact from '../_components/WhatsAppContact'
 import { useDict } from '../_components/LangProvider'
-import { CONTACT_EMAIL, CALENDLY_URL, OFFICE_MAP_LINK, OFFICE_MAP_EMBED } from '../_data/site'
+import { CONTACT_EMAIL, OFFICE_MAP_LINK, OFFICE_MAP_EMBED } from '../_data/site'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
 
 export default function ContactContent() {
   const dict = useDict()
+  const consultUrl = useConsultUrl()
   const t = dict.contactPage
 
   const contactDetails = [
@@ -86,7 +88,7 @@ export default function ContactContent() {
                 <p className="text-ink font-serif text-lg mb-1">{t.videoCallTitle}</p>
                 <p className="text-ink/75 text-sm mb-4">{t.videoCallDesc}</p>
                 <a
-                  href={CALENDLY_URL}
+                  href={consultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full text-center bg-btn text-btn-text text-sm py-3 font-medium tracking-wider hover:bg-btn-hover transition-colors cursor-pointer"
@@ -137,7 +139,7 @@ export default function ContactContent() {
               >
                 <p className="font-serif text-2xl text-ink mb-2">{t.formTitle}</p>
                 <p className="text-ink/75 text-sm mb-8">{t.formSubtitle}</p>
-                <ContactForm />
+                <WhatsAppContact />
               </motion.div>
             </div>
 

@@ -162,6 +162,17 @@
     "privacy": "Your information is private and will never be shared with third parties.",
     "enquiryAbout": "Enquiry about:"
   },
+  "whatsapp": {
+    "button": "Message us on WhatsApp",
+    "note": "One click opens a chat with Robert, the founder of Harmony Life. Your first message is already typed, just send it.",
+    "msgGeneral": "Hi! I'm writing from the Harmony Life website. I'd like to talk about an investment on Koh Samui.",
+    "msgProject": "Hi! I'm writing from the Harmony Life website. I'm interested in the {project} project.",
+    "msgVilla": "Hi! I'm writing from the Harmony Life website. I'm interested in {villa} in Harmony Life Oasis.",
+    "msgPartner": "Hi! I'm writing from the Harmony Life website. I'd like to talk about the partner program.",
+    "msgMembership": "Hi! I'm writing from the Harmony Life website. I'd like to know more about the Investor Club.",
+    "msgConsult": "Hi! I'm writing from the Harmony Life website. I'd like to book a consultation about investing on Koh Samui.",
+    "msgConsultProject": "Hi! I'm writing from the Harmony Life website. I'd like to book a consultation about the {project} project."
+  },
   "footer": {
     "tagline": "European construction standards meet tropical Asian harmony. Premium villas on Koh Samui, developed by Robert Szymański with 10+ years of experience.",
     "quickLinks": "Quick Links",
@@ -343,7 +354,7 @@
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "formTitle": "Send us a message",
-    "formSubtitle": "We'll respond in your preferred language within 24 hours.",
+    "formSubtitle": "Message us on WhatsApp and we'll reply in your preferred language.",
     "videoCallTitle": "Book a Video Call",
     "videoCallDesc": "Private 30-min consultation with Robert or our sales team.",
     "videoCallButton": "Schedule a Call",
@@ -869,7 +880,7 @@
     ],
     "formEyebrow": "Join",
     "formTitle": "Apply to the partner program",
-    "formSubtitle": "Leave your contact details. We will reply and arrange a short call about working together.",
+    "formSubtitle": "Message us on WhatsApp. We will reply and arrange a short call about working together.",
     "form": {
       "name": "Full name",
       "company": "Company or agency",

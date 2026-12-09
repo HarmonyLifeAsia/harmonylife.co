@@ -5,12 +5,13 @@ import Image from 'next/image'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import { useDict, useLocale } from './LangProvider'
-import { CALENDLY_URL } from '../_data/site'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
 import HeroVideo from './HeroVideo'
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
   const dict = useDict()
+  const consultUrl = useConsultUrl()
   const lang = useLocale()
   const t = dict.hero
 
@@ -64,7 +65,7 @@ export default function Hero() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </Link>
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="border border-onscrim/40 text-onscrim px-8 py-4 text-sm tracking-wider hover:border-onscrim-gold hover:text-onscrim-gold transition-all duration-300 cursor-pointer">
+          <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="border border-onscrim/40 text-onscrim px-8 py-4 text-sm tracking-wider hover:border-onscrim-gold hover:text-onscrim-gold transition-all duration-300 cursor-pointer">
             {t.ctaBook}
           </a>
         </motion.div>

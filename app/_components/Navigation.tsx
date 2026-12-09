@@ -7,12 +7,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useDict, useLocale } from './LangProvider'
-import { CALENDLY_URL } from '../_data/site'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const dict = useDict()
+  const consultUrl = useConsultUrl()
   const lang = useLocale()
   const pathname = usePathname()
   // Przezroczysty pasek tylko nad ciemnym hero (wideo lub zdjęcie ze scrimem); na jasnych stronach od razu pełne tło.
@@ -77,7 +78,7 @@ export default function Navigation() {
               </Link>
             ))}
             <a
-              href={CALENDLY_URL}
+              href={consultUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={`border hover:bg-gold hover:text-scrim text-sm px-5 py-2 rounded-sm whitespace-nowrap transition-all duration-300 tracking-wider cursor-pointer ${solid ? 'border-gold/60 text-gold' : 'border-onscrim-gold/60 text-onscrim-gold'}`}
@@ -116,7 +117,7 @@ export default function Navigation() {
               </motion.div>
             ))}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="border border-gold text-gold px-8 py-3 text-sm tracking-widest uppercase cursor-pointer">
+              <a href={consultUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="border border-gold text-gold px-8 py-3 text-sm tracking-widest uppercase cursor-pointer">
                 {dict.nav.bookConsultation}
               </a>
             </motion.div>

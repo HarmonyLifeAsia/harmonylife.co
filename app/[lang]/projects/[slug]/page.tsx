@@ -3,10 +3,10 @@ import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { visibleProjects, getProjectBySlug } from '../../../_data/projects'
 import { localizeProject, statusLabel, formatUnits } from '../../../_data/localizeProject'
-import { CALENDLY_URL, SITE_URL } from '../../../_data/site'
+import { SITE_URL, whatsappUrl } from '../../../_data/site'
 import { getDictionary, hasLocale } from '../../../_i18n/dictionaries'
 import { localizedAlternates, OG_LOCALE } from '../../../_i18n/seo'
-import ContactForm from '../../../_components/ContactForm'
+import WhatsAppContact from '../../../_components/WhatsAppContact'
 import GalleryLightbox from '../../../_components/GalleryLightbox'
 import MediaGallery from '../../../_components/MediaGallery'
 import OasisMedia from '../../../_components/OasisMedia'
@@ -121,6 +121,7 @@ export default async function ProjectPage({
   const dict = await getDictionary(lang)
   const t = dict.projectDetail
   const project = localizeProject(rawProject, dict)
+  const consultUrl = whatsappUrl(dict.whatsapp.msgConsultProject.replace('{project}', project.name))
 
   const statusColors = {
     'Selling': 'bg-white/90 text-jungle border-jungle/30',
@@ -373,7 +374,7 @@ export default async function ProjectPage({
             </div>
 
             {slug === 'harmony-life-oasis' && (
-              <OasisClosing lang={lang as OasisLocale} consultLabel={dict.nav.bookConsultation} />
+              <OasisClosing lang={lang as OasisLocale} consultLabel={dict.nav.bookConsultation} consultHref={consultUrl} />
             )}
           </div>
 
@@ -394,7 +395,7 @@ export default async function ProjectPage({
 
                 <div className="mt-6 space-y-3">
                   <a
-                    href={CALENDLY_URL}
+                    href={consultUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block w-full text-center bg-btn text-btn-text py-3.5 text-sm font-medium tracking-wider hover:bg-btn-hover transition-colors cursor-pointer"
@@ -428,7 +429,7 @@ export default async function ProjectPage({
 
               <div id="enquire" className="scroll-mt-24 bg-surface shadow-card border border-gold/15 rounded-xl p-6">
                 <p className="font-serif text-lg text-ink mb-4">{t.enquireTitle}</p>
-                <ContactForm projectName={project.name} compact />
+                <WhatsAppContact project={project.name} />
               </div>
             </div>
           </div>

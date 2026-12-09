@@ -11,7 +11,7 @@ import WhyInvestSection from '../_components/WhyInvestSection'
 import LifestyleSection from '../_components/LifestyleSection'
 import FounderSection from '../_components/FounderSection'
 import TestimonialsCarousel from '../_components/TestimonialsCarousel'
-import ContactForm from '../_components/ContactForm'
+import WhatsAppContact from '../_components/WhatsAppContact'
 import NewsletterSection from '../_components/NewsletterSection'
 import { visibleProjects, partnerProjects } from '../_data/projects'
 import { CONTACT_EMAIL } from '../_data/site'
@@ -173,7 +173,7 @@ export default async function HomePage({
             </div>
 
             <div className="bg-surface shadow-card border border-gold/15 rounded-xl p-8">
-              <ContactForm />
+              <WhatsAppContact />
             </div>
           </div>
         </div>

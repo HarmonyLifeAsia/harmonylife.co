@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CALENDLY_URL } from '../_data/site'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
 import { SOLAYA_COPY, SOLAYA_IMAGES, SOLAYA_LINKS, type SolayaLocale } from '../_data/solayaContent'
-import SolayaForm from './SolayaForm'
+import WhatsAppContact from '../_components/WhatsAppContact'
 import SolayaVillaMap from '../_components/SolayaVillaMap'
 
 const fade = {
@@ -67,6 +67,7 @@ function VillaGallery({ images, alt }: { images: string[]; alt: string }) {
 
 export default function SolayaContent({ lang }: { lang: SolayaLocale }) {
   const c = SOLAYA_COPY[lang]
+  const consultUrl = useConsultUrl()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
@@ -84,7 +85,7 @@ export default function SolayaContent({ lang }: { lang: SolayaLocale }) {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="text-onscrim/75 text-lg leading-relaxed max-w-2xl mx-auto mb-9">{c.hero.subtitle}</motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href={SOLAYA_LINKS.panel} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-onscrim-gold text-scrim text-sm font-medium tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold-light transition-colors duration-300 cursor-pointer">{c.hero.ctaPanel}<ArrowDown /></a>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-onscrim-gold/60 text-onscrim-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold hover:text-scrim transition-all duration-300 cursor-pointer">{c.hero.ctaConsult}</a>
+            <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-onscrim-gold/60 text-onscrim-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold hover:text-scrim transition-all duration-300 cursor-pointer">{c.hero.ctaConsult}</a>
             <a href={SOLAYA_LINKS.deck} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-onscrim/85 hover:text-onscrim-gold text-sm tracking-wider uppercase px-2 py-3.5 underline underline-offset-4 decoration-onscrim-gold/40 transition-colors cursor-pointer">
               {c.cta.ctaDeck}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg>
@@ -457,7 +458,7 @@ export default function SolayaContent({ lang }: { lang: SolayaLocale }) {
           </div>
           <motion.div {...fade} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
             <a href={SOLAYA_LINKS.panel} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-btn text-btn-text text-sm font-medium tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-btn-hover transition-colors duration-300 cursor-pointer">{c.cta.ctaPanel}<ArrowDown /></a>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-gold/50 text-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-gold hover:text-primary transition-all duration-300 cursor-pointer">{c.cta.ctaConsult}</a>
+            <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-gold/50 text-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-gold hover:text-primary transition-all duration-300 cursor-pointer">{c.cta.ctaConsult}</a>
             <a href={SOLAYA_LINKS.deck} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-gold/30 text-ink/80 text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:border-gold hover:text-gold transition-all duration-300 cursor-pointer">
               {c.cta.ctaDeck}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" /></svg>
@@ -468,7 +469,9 @@ export default function SolayaContent({ lang }: { lang: SolayaLocale }) {
               <h3 className="font-serif text-2xl text-ink mb-2">{c.cta.formTitle}</h3>
               <p className="text-ink/75 text-sm">{c.cta.formNote}</p>
             </div>
-            <SolayaForm t={c.cta.form} />
+            <div className="bg-surface shadow-card border border-gold/20 rounded-2xl p-7 md:p-9">
+              <WhatsAppContact project="SOLAYA Residence" />
+            </div>
           </motion.div>
         </div>
       </section>

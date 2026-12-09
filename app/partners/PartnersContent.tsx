@@ -7,7 +7,7 @@ import { useDict, useLocale } from '../_components/LangProvider'
 import { statusLabel, formatUnits } from '../_data/localizeProject'
 import type { Project } from '../_data/projects'
 import { PARTNER_COMMISSION, PARTNER_DECKS, withRates } from '../_data/partners'
-import PartnerForm from './PartnerForm'
+import WhatsAppContact from '../_components/WhatsAppContact'
 
 const fade = {
   initial: { opacity: 0, y: 24 },
@@ -236,7 +236,9 @@ export default function PartnersContent({ projects, soldOut }: { projects: Proje
             <p className="text-ink/75 text-base leading-relaxed max-w-xl mx-auto">{p.formSubtitle}</p>
           </motion.div>
           <motion.div {...fade}>
-            <PartnerForm />
+            <div className="bg-surface shadow-card border border-gold/20 rounded-2xl p-7 md:p-9">
+              <WhatsAppContact topic="partner" />
+            </div>
           </motion.div>
           <p className="text-ink/65 text-xs leading-relaxed mt-10 border-t border-gold/15 pt-6">{p.disclaimer}</p>
         </div>

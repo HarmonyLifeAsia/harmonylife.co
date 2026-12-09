@@ -162,6 +162,17 @@
     "privacy": "Ihre Daten sind vertraulich und werden nicht an Dritte weitergegeben.",
     "enquiryAbout": "Anfrage zu:"
   },
+  "whatsapp": {
+    "button": "Per WhatsApp schreiben",
+    "note": "Mit einem Klick öffnet sich ein Chat mit Robert, dem Gründer von Harmony Life. Die erste Nachricht ist bereits eingetragen, Sie müssen sie nur noch senden.",
+    "msgGeneral": "Hallo! Ich schreibe über die Harmony Life Website. Ich möchte über eine Investition auf Koh Samui sprechen.",
+    "msgProject": "Hallo! Ich schreibe über die Harmony Life Website. Ich interessiere mich für das Projekt {project}.",
+    "msgVilla": "Hallo! Ich schreibe über die Harmony Life Website. Ich interessiere mich für {villa} in Harmony Life Oasis.",
+    "msgPartner": "Hallo! Ich schreibe über die Harmony Life Website. Ich möchte über das Partnerprogramm sprechen.",
+    "msgMembership": "Hallo! Ich schreibe über die Harmony Life Website. Ich möchte mehr über den Investor Club erfahren.",
+    "msgConsult": "Hallo! Ich schreibe über die Harmony Life Website. Ich möchte eine Beratung zu einer Investition auf Koh Samui vereinbaren.",
+    "msgConsultProject": "Hallo! Ich schreibe über die Harmony Life Website. Ich möchte eine Beratung zum Projekt {project} vereinbaren."
+  },
   "footer": {
     "tagline": "Europäische Baustandards treffen auf tropische asiatische Harmonie. Premium-Villen auf Koh Samui, entwickelt von Robert Szymański mit über 10 Jahren Erfahrung.",
     "quickLinks": "Schnellzugriff",
@@ -343,7 +354,7 @@
     "emailLabel": "E-Mail",
     "phoneLabel": "Telefon",
     "formTitle": "Schreiben Sie uns",
-    "formSubtitle": "Wir antworten innerhalb von 24 Stunden in Ihrer bevorzugten Sprache.",
+    "formSubtitle": "Schreiben Sie uns per WhatsApp, wir antworten in Ihrer bevorzugten Sprache.",
     "videoCallTitle": "Videoanruf buchen",
     "videoCallDesc": "Private 30-minütige Beratung mit Robert oder unserem Verkaufsteam.",
     "videoCallButton": "Gespräch vereinbaren",
@@ -869,7 +880,7 @@
     ],
     "formEyebrow": "Mitmachen",
     "formTitle": "Für das Partnerprogramm bewerben",
-    "formSubtitle": "Hinterlassen Sie Ihre Kontaktdaten. Wir antworten und vereinbaren ein kurzes Gespräch über die Zusammenarbeit.",
+    "formSubtitle": "Schreiben Sie uns per WhatsApp. Wir antworten und vereinbaren ein kurzes Gespräch über die Zusammenarbeit.",
     "form": {
       "name": "Vor- und Nachname",
       "company": "Firma oder Agentur",

@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { CALENDLY_URL } from '../_data/site'
-import MembershipForm from './MembershipForm'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
+import WhatsAppContact from '../_components/WhatsAppContact'
 
 // Transparentne FAQ — musi odpowiadać FAQ_LD w [lang]/membership/page.tsx
 const FAQ = [
@@ -60,6 +60,7 @@ const STEPS = [
 ]
 
 export default function MembershipContent() {
+  const consultUrl = useConsultUrl()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   return (
     <>
@@ -84,7 +85,7 @@ export default function MembershipContent() {
               Dołącz do klubu
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
             </a>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-onscrim-gold/60 text-onscrim-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold hover:text-scrim transition-all duration-300 cursor-pointer">
+            <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-onscrim-gold/60 text-onscrim-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold hover:text-scrim transition-all duration-300 cursor-pointer">
               Umów rozmowę
             </a>
           </motion.div>
@@ -206,7 +207,7 @@ export default function MembershipContent() {
               Poznaj projekt Harmony Life Oasis
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
             </Link>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-onscrim-gold/60 text-onscrim-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold hover:text-scrim transition-all duration-300 cursor-pointer">
+            <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-onscrim-gold/60 text-onscrim-gold text-sm tracking-wider uppercase px-7 py-3.5 rounded-md hover:bg-onscrim-gold hover:text-scrim transition-all duration-300 cursor-pointer">
               Umów rozmowę
             </a>
           </motion.div>
@@ -242,18 +243,20 @@ export default function MembershipContent() {
         </div>
       </section>
 
-      {/* Formularz zgłoszeniowy */}
+      {/* Kontakt przez WhatsApp */}
       <section id="zgloszenie" className="scroll-mt-24 px-6 py-24 bg-sand">
         <div className="max-w-3xl mx-auto">
           <motion.div {...fade} className="text-center mb-10">
             <p className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-4">Zgłoszenie</p>
             <h2 className="font-serif text-3xl md:text-4xl text-ink leading-tight mb-4">Dołącz do Klubu Inwestora</h2>
             <p className="text-ink/75 text-base leading-relaxed max-w-xl mx-auto">
-              Zostaw zgłoszenie — odezwiemy się i opowiemy o społeczności, spotkaniach i aktualnych okazjach. Bez zobowiązań.
+              Napisz do nas na WhatsApp, a opowiemy o społeczności, spotkaniach i aktualnych okazjach. Bez zobowiązań.
             </p>
           </motion.div>
           <motion.div {...fade}>
-            <MembershipForm />
+            <div className="bg-surface shadow-card border border-gold/20 rounded-2xl p-7 md:p-9">
+              <WhatsAppContact topic="membership" />
+            </div>
           </motion.div>
         </div>
       </section>

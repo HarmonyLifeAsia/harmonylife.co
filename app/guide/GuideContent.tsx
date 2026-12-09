@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useDict } from '../_components/LangProvider'
-import { CALENDLY_URL } from '../_data/site'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
 
 const fade = {
   initial: { opacity: 0, y: 24 },
@@ -23,6 +23,7 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
 
 export default function GuideContent() {
   const dict = useDict()
+  const consultUrl = useConsultUrl()
   const g = dict.guide
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
@@ -37,7 +38,7 @@ export default function GuideContent() {
             <p className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-3">{g.heroEyebrow}</p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-tight mb-5">{g.heroTitle}</h1>
             <p className="text-ink/65 max-w-2xl text-lg leading-relaxed mb-8">{g.heroSubtitle}</p>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-block bg-btn text-btn-text px-8 py-3.5 text-sm tracking-wider uppercase font-medium hover:bg-btn-hover transition-colors cursor-pointer rounded-md">
+            <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-btn text-btn-text px-8 py-3.5 text-sm tracking-wider uppercase font-medium hover:bg-btn-hover transition-colors cursor-pointer rounded-md">
               {g.heroCta}
             </a>
           </motion.div>
@@ -202,7 +203,7 @@ export default function GuideContent() {
         <div className="max-w-4xl mx-auto rounded-2xl border border-gold/30 px-8 py-12 text-center bg-sand">
           <h2 className="font-serif text-2xl md:text-3xl text-ink mb-3">{g.ctaTitle}</h2>
           <p className="text-ink/75 text-base leading-relaxed max-w-xl mx-auto mb-7">{g.ctaText}</p>
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-block bg-btn text-btn-text px-8 py-3.5 text-sm tracking-wider uppercase font-medium hover:bg-btn-hover transition-colors cursor-pointer rounded-md">
+          <a href={consultUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-btn text-btn-text px-8 py-3.5 text-sm tracking-wider uppercase font-medium hover:bg-btn-hover transition-colors cursor-pointer rounded-md">
             {g.ctaButton}
           </a>
         </div>

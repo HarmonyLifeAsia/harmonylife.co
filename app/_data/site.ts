@@ -19,6 +19,10 @@ export const SOCIAL_LINKS = { instagram: '', facebook: '', linkedin: '' }
 // WHATSAPP_PHONE: pełny numer z kierunkowym, same cyfry (np. '66XXXXXXXXX' lub '48XXXXXXXXX').
 // Po wysłaniu formularza lead jest przekierowany prosto do rozmowy na WhatsApp.
 export const WHATSAPP_PHONE = '48533999996' // +48 533 999 996 (Robert)
+// Link do rozmowy na WhatsApp z gotową pierwszą wiadomością. Używają go wszystkie
+// formularze kontaktowe (zastąpione przyciskiem, bez maila po drodze).
+export const whatsappUrl = (message: string) =>
+  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`
 
 // Meta Pixel (Harmony Life Sp z oo) — base code w app/layout.tsx.
 export const META_PIXEL_ID = '1771642594018506'

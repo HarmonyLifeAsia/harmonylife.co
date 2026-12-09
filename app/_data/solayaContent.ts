@@ -250,8 +250,8 @@ const pl: SolayaCopy = {
     ctaConsult: 'Umów bezpłatną konsultację',
     ctaPanel: 'Sprawdź ceny i dostępność',
     ctaDeck: 'Pobierz prezentację (PDF)',
-    formTitle: 'Zostaw kontakt — oddzwonimy',
-    formNote: 'Zgłoszenie nie jest zobowiązujące. Dane wykorzystamy wyłącznie do kontaktu w sprawie SOLAYA Residence.',
+    formTitle: 'Napisz do nas na WhatsApp',
+    formNote: 'Rozmowa nie jest zobowiązująca. Pierwsza wiadomość o SOLAYA Residence jest już wpisana.',
     form: {
       name: 'Imię i nazwisko', email: 'E-mail', phone: 'Telefon', interest: 'Interesujący typ willi', message: 'Wiadomość',
       interestOptions: ['— wybierz —', 'Willa 2 sypialnie', 'Willa 3 sypialnie', 'Willa 3 syp. + taras na dachu', 'Najpierw chcę poznać szczegóły'],
@@ -430,8 +430,8 @@ const en: SolayaCopy = {
     ctaConsult: 'Book a free consultation',
     ctaPanel: 'Check prices & availability',
     ctaDeck: 'Download the presentation (PDF)',
-    formTitle: 'Leave your details — we’ll call you back',
-    formNote: 'The enquiry is non-binding. We’ll use your details only to contact you about SOLAYA Residence.',
+    formTitle: 'Message us on WhatsApp',
+    formNote: 'The chat is non-binding. Your first message about SOLAYA Residence is already typed.',
     form: {
       name: 'Full name', email: 'Email', phone: 'Phone', interest: 'Villa type of interest', message: 'Message',
       interestOptions: ['— select —', '2-bedroom villa', '3-bedroom villa', '3-bedroom + rooftop terrace', 'I’d like the details first'],
@@ -610,8 +610,8 @@ const de: SolayaCopy = {
     ctaConsult: 'Kostenlose Beratung vereinbaren',
     ctaPanel: 'Preise & Verfügbarkeit prüfen',
     ctaDeck: 'Präsentation herunterladen (PDF)',
-    formTitle: 'Hinterlassen Sie Ihre Kontaktdaten — wir rufen zurück',
-    formNote: 'Die Anfrage ist unverbindlich. Wir nutzen Ihre Daten ausschließlich zur Kontaktaufnahme wegen SOLAYA Residence.',
+    formTitle: 'Schreiben Sie uns per WhatsApp',
+    formNote: 'Der Chat ist unverbindlich. Ihre erste Nachricht zu SOLAYA Residence ist bereits eingetragen.',
     form: {
       name: 'Vor- und Nachname', email: 'E-Mail', phone: 'Telefon', interest: 'Interessanter Villentyp', message: 'Nachricht',
       interestOptions: ['— auswählen —', 'Villa mit 2 Schlafzimmern', 'Villa mit 3 Schlafzimmern', '3 Schlafzimmer + Dachterrasse', 'Ich möchte zuerst die Details'],

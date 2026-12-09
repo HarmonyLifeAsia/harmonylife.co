@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useDict } from './LangProvider'
-import { CALENDLY_URL } from '../_data/site'
+import { useConsultUrl } from '../_hooks/useConsultUrl'
 import { useBrowserValue } from '../_hooks/useBrowserValue'
 
 // Discreet, premium persistent CTA. Appears once the user scrolls past the
@@ -11,6 +11,7 @@ import { useBrowserValue } from '../_hooks/useBrowserValue'
 // no urgency) — it keeps "Book a consultation" within reach without nagging.
 export default function StickyCta() {
   const dict = useDict()
+  const consultUrl = useConsultUrl()
   const t = dict.stickyCta
   const [visible, setVisible] = useState(false)
   const dismissedBefore = useBrowserValue(() => sessionStorage.getItem('hl-sticky-cta-dismissed') === '1', true)
@@ -43,7 +44,7 @@ export default function StickyCta() {
           <div className="mx-auto sm:mx-0 max-w-md flex items-center gap-4 dark-island rounded-xl border border-gold/30 bg-scrim/90 backdrop-blur-md px-5 py-3.5 shadow-float">
             <p className="text-onscrim/85 text-sm leading-snug flex-1 hidden sm:block">{t.text}</p>
             <a
-              href={CALENDLY_URL}
+              href={consultUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 sm:flex-none text-center whitespace-nowrap bg-btn text-btn-text text-xs sm:text-sm font-medium tracking-wider uppercase px-5 py-2.5 rounded-md hover:bg-btn-hover transition-colors cursor-pointer"

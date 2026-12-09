@@ -162,6 +162,17 @@
     "privacy": "Twoje dane są poufne i nie będą udostępniane osobom trzecim.",
     "enquiryAbout": "Zapytanie o:"
   },
+  "whatsapp": {
+    "button": "Napisz na WhatsApp",
+    "note": "Jedno kliknięcie otworzy rozmowę z Robertem, założycielem Harmony Life. Pierwsza wiadomość jest już wpisana, wystarczy ją wysłać.",
+    "msgGeneral": "Cześć! Piszę ze strony Harmony Life. Chcę porozmawiać o inwestycji na Koh Samui.",
+    "msgProject": "Cześć! Piszę ze strony Harmony Life. Interesuje mnie projekt {project}.",
+    "msgVilla": "Cześć! Piszę ze strony Harmony Life. Interesuje mnie {villa} w projekcie Harmony Life Oasis.",
+    "msgPartner": "Cześć! Piszę ze strony Harmony Life. Chcę porozmawiać o programie partnerskim.",
+    "msgMembership": "Cześć! Piszę ze strony Harmony Life. Chcę dowiedzieć się więcej o Klubie Inwestora.",
+    "msgConsult": "Cześć! Piszę ze strony Harmony Life. Chcę umówić konsultację w sprawie inwestycji na Koh Samui.",
+    "msgConsultProject": "Cześć! Piszę ze strony Harmony Life. Chcę umówić konsultację w sprawie projektu {project}."
+  },
   "footer": {
     "tagline": "Europejskie standardy budowlane spotykają tropikalną azjatycką harmonię. Ekskluzywne wille na Koh Samui, realizowane przez Roberta Szymańskiego z ponad 10-letnim doświadczeniem.",
     "quickLinks": "Szybkie linki",
@@ -343,7 +354,7 @@
     "emailLabel": "E-mail",
     "phoneLabel": "Telefon",
     "formTitle": "Wyślij nam wiadomość",
-    "formSubtitle": "Odpiszemy w Twoim preferowanym języku w ciągu 24 godzin.",
+    "formSubtitle": "Napisz do nas na WhatsApp, odpiszemy w Twoim preferowanym języku.",
     "videoCallTitle": "Zarezerwuj rozmowę wideo",
     "videoCallDesc": "Prywatna 30-minutowa konsultacja z Robertem lub naszym zespołem sprzedaży.",
     "videoCallButton": "Umów rozmowę",
@@ -869,7 +880,7 @@
     ],
     "formEyebrow": "Dołącz",
     "formTitle": "Zgłoś się do programu partnerskiego",
-    "formSubtitle": "Zostaw kontakt. Odpowiemy i umówimy krótką rozmowę o współpracy.",
+    "formSubtitle": "Napisz do nas na WhatsApp. Odpowiemy i umówimy krótką rozmowę o współpracy.",
     "form": {
       "name": "Imię i nazwisko",
       "company": "Firma lub agencja",
