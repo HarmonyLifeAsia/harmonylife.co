@@ -29,6 +29,8 @@ Materiały Oasis poza stroną (`presentations/assets/oasis/`, 20.12.2026 zacommi
 - Brak otwartych zadań kodowych. Gałąź `main`, ostatnie commity lokalne; push/wdrożenie tylko po wyraźnej zgodzie Roberta („publikuj”).
 - Czeka na odbiór Roberta: karty projektów w jednej kolumnie (3.12), karta Hillyard Grove (6.12, USD do potwierdzenia), kontakt przez WhatsApp (9.12).
 - Otwarte decyzje z audytu: `docs/audyt/2026-12-02-audyt-strony.md`, sekcja „Decyzje na rano”.
+- Gałęzie zdalne `claude/*` (great-lovelace, harmony-upload, nowa-era-website, upbeat-bell) to stare, niepowiązane historie (czerwiec–październik); nie scalać do `main`. Origin `main` jest 1 commit za lokalnym `main` (czeka na „publikuj”).
+- Większa skala (do decyzji Roberta, każde to osobna specyfikacja w `docs/superpowers/specs/`): usunięcie martwego `CALENDLY_URL` i kodu po formularzach; uzupełnienie `SOCIAL_LINKS`; potwierdzenie założeń programu partnerskiego; polityka EN/DE z audytu; ceny USD partnera Hillyard Grove; decyzje o wideo i zespole z raportu audytu.
 - `AGENTS.md` jest odświeżany przez `next dev`; zmiany w nim commituj razem z pracą, nie cofaj.
 - Przed pracą: `git status`, przeczytaj indeks pamięci (niżej) i `node_modules/next/dist/docs/` dla API Next.js.
 
