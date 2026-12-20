@@ -1,0 +1,62 @@
+PAKIET DLA CHATGPT · Oasis, kawiarnia z piętrem (wariant 2b) · 27.11.2026
+
+CO WGRAĆ (w jednej wiadomości, w tej kolejności)
+  01-zdjecie-bazowe.png            zdjęcie do edycji (Twoje ujęcie z drona, zaznaczenia usunięte)
+  02-wymiary-i-odleglosci.jpg      gdzie stoi budynek, wymiary, odległości, siatka A–P / 1–19
+  03-bryla-w-perspektywie.jpg      bryła wrysowana w zdjęcie: miejsce, wielkość i wysokość
+  04-elewacje-przekroj-rzedne.jpg  elewacje, przekrój, rzędne wysokości
+  05-rzuty-parter-pietro.jpg       układ pomieszczeń (parter i piętro)
+  06-model-3d-styl.jpg             styl i materiały z modelu 3D
+Potem wklej prompt poniżej (po angielsku, modele obrazowe lepiej go rozumieją).
+
+JAK PRACOWAĆ
+  1. Pierwszy wynik porównaj z plikiem 03: budynek ma stać w tym samym miejscu i mieć tę samą wysokość.
+  2. Jeśli ChatGPT zmieni resztę zdjęcia (wille, auta, palmy), użyj w ChatGPT edycji zaznaczonego
+     obszaru: zaznacz pędzlem tylko pole C11–H14 i wyślij prompt jeszcze raz.
+  3. Poprawki wysyłaj krótko, po jednej (gotowe zdania na dole).
+  4. Wynik to wizualizacja. Publikowany zawsze z podpisem „wizualizacja”.
+
+Wymiary budynku są z koncepcji i modelu 3D. Odległości do sąsiadów to szacunek z wizualizacji (±15%),
+nie pomiar geodezyjny.
+
+====================================================================== PROMPT
+
+Edit image 1 (aerial drone visualization of a tropical villa estate). It must stay the same photo: same camera angle, framing, lighting, time of day, colours, vegetation, roads, every villa, the row of parked cars along the road, and the long building at the bottom. Change only the area inside the yellow dashed outline in image 2 (grid cells C11 to H14). Images 2 to 6 are technical references only. Do not copy their colours, lines, labels or text into the result.
+
+What to build: replace today's single-storey flat-roof cafe building (next to the car park at the bottom left of the estate) with a two-storey building on the same spot.
+
+Placement and size (image 2, image 3):
+- Footprint 18.7 m long and 7.5 m deep, parallel to the existing cafe.
+- The back wall, the front wall and the east wall stay exactly on today's lines. The building grows only upward and about 4 m to the west (to the left), over the spot where a palm tree and parked scooters stand today. Remove that palm and the scooters.
+- Do not touch the villa plots: about 0.9 m behind the building is the boundary wall and hedge of the villas, about 1.5 m east of it is the hedge of the villa garden. Both stay exactly as they are.
+- In front, keep 1 to 2 m of paving between the facade and the parked cars. Do not move or remove any car.
+- West of the building, keep the drive aisle about 5 m wide, to the cars parked along the west boundary wall.
+- Image 3 shows the exact massing drawn into the photo. Keep its position, size and height, and make it photorealistic.
+
+Heights (image 4), measured from the paving in front of the building:
+- Ground floor 0 to +3.15 m, dark slab band +3.15 to +3.40 m, upper floor +3.40 to +6.55 m, flat roof +6.80 m, parapet +7.25 m (top of the building).
+- Today's cafe is about +3.5 m high and the nearby villas are about +3.5 to +4.0 m, so the new building is roughly twice as tall as the villas around it. Its roof hides part of the villa terraces right behind it in this view.
+
+Architecture (image 4, image 6), same style as the estate:
+- White rendered walls, a dark charcoal band at the first-floor slab, flat dark-grey roof with a white parapet, roof overhang about 1.0 m over the front with a teak soffit, slim black window frames.
+- Front facade facing the car park:
+  - Ground floor, from west to east:
+    - a fully glazed cafe front with a glass door;
+    - the main entrance in the middle, with a teak-clad panel next to it;
+    - a separate glazed coworking room at the east end.
+  - Upper floor: large windows almost the full width, a gym at the west end and a bright kids club at the east end.
+- West end: glazing and a door into the cafe, with three or four small outdoor tables on the paving.
+- Back facade facing the villas: plain wall on the ground floor. On the upper floor, only high narrow windows (sill 1.85 m above the floor) behind vertical teak louvres. No balconies and no large glazing toward the villas.
+- East wall: plain white render.
+- Small air-conditioning units on the roof, set back from the edge.
+
+Light and finish: match the sun direction, soft shadows and colour grading of the original image. The new building casts a shadow consistent with the other buildings. Photorealistic, same rendering style as the rest of the image. No text, labels, grid lines or coloured overlays in the result.
+
+====================================================================== POPRAWKI (krótkie zdania do wysłania po pierwszym wyniku)
+
+- Keep everything outside the building exactly as in image 1. Only the building area may change.
+- The building is too low/too high: the parapet is at +7.25 m, about twice the height of the villas behind it.
+- Move the building back to the position shown in image 3. The back and east walls stay on today's lines.
+- Bring back the parked cars in front of the building exactly as in image 1.
+- Toward the villas: only high windows with teak louvres on the upper floor, no large glass.
+- Remove all text, numbers and lines from the image.

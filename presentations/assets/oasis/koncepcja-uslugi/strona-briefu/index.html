@@ -1,0 +1,393 @@
+<title>Brief wizualizacji kawiarni Oasis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Układ: jedna kolumna jak arkusz briefu; nagłówek z elewacją w skali, potem kroki, pliki w kolejności wgrywania, prompt. */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --fg:#1f2226; --muted:#5b625e; --line:#d8dbd5;
+  --accent:#87562a; --accent-fg:#ffffff; --band:#2c2d33; --wall:#ffffff; --glass:#9fb1b8; --hatch:#c9a37c;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141619; --surface:#1c1f23; --fg:#eceee9; --muted:#a2a8a3; --line:#31353b;
+  --accent:#d39b5e; --accent-fg:#1b1207; --band:#0d0e10; --wall:#e9ebe6; --glass:#6f838b; --hatch:#8f6a45; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141619; --surface:#1c1f23; --fg:#eceee9; --muted:#a2a8a3; --line:#31353b;
+  --accent:#d39b5e; --accent-fg:#1b1207; --band:#0d0e10; --wall:#e9ebe6; --glass:#6f838b; --hatch:#8f6a45; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:56px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;line-height:1.05}
+h2{font-size:1.45rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+section{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.sec-head p{color:var(--muted)}
+
+/* nagłówek */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.head-text{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lead{font-size:1.1rem;max-width:52ch}
+.elev{min-width:0}
+.elev svg{display:block;width:100%;height:auto}
+.elev figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+.elev .lbl{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.elev .lbl-strong{font-family:var(--mono);font-size:11px;fill:var(--fg);font-weight:500}
+.spec{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.spec dt{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.spec dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border-radius:6px;padding:11px 18px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{font-size:.85rem;padding:7px 12px}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn:focus-visible,.thumb:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hint{font-size:.9rem;color:var(--muted);max-width:65ch}
+
+/* kroki */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s;max-width:72ch}
+.steps li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--mono);font-weight:500;color:var(--accent);border:1px solid var(--line);border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center;font-size:.85rem;background:var(--surface)}
+.steps li span{padding-top:4px}
+
+/* pliki */
+.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.files li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.thumb{padding:0;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;display:block;width:100%;border-radius:4px;overflow:hidden}
+.thumb img{display:block;width:100%;height:auto}
+.finfo{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fname{font-family:var(--mono);font-size:.95rem;font-weight:500;overflow-wrap:anywhere}
+.fname b{color:var(--accent);font-weight:500;margin-right:8px}
+.fmeta{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.finfo .btn{align-self:flex-start;margin-top:4px}
+
+/* prompt */
+.prompt-box{border:1px solid var(--line);background:var(--surface);border-radius:6px;overflow:hidden}
+.prompt-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prompt-bar span{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:.84rem;line-height:1.6;color:var(--fg)}
+.fixes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.fixes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.fixes .en{font-family:var(--mono);font-size:.86rem}
+.fixes .pl{font-size:.88rem;color:var(--muted)}
+
+.notes{font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;max-width:72ch;border-top:1px solid var(--line);padding-top:20px}
+
+/* powiększenie */
+dialog{border:none;padding:0;background:var(--surface);color:var(--fg);width:min(1200px,calc(100vw - 24px));max-height:calc(100vh - 24px);border-radius:8px}
+dialog::backdrop{background:rgba(10,12,14,.72)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.lb-bar span{font-family:var(--mono);font-size:.85rem;overflow-wrap:anywhere}
+.x{font:inherit;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
+.lb-body{overflow:auto;max-height:calc(100vh - 80px)}
+.lb-body img{display:block;width:100%;height:auto;cursor:zoom-in}
+.lb-body.zoom img{width:auto;max-width:none;cursor:zoom-out}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:.9rem;max-width:calc(100vw - 32px);z-index:20}
+
+@media (max-width:760px){
+  .head{grid-template-columns:minmax(0,1fr);gap:28px}
+  .files li{grid-template-columns:minmax(0,1fr);gap:14px}
+  .fixes li{grid-template-columns:minmax(0,1fr)}
+  .fixes li .btn{justify-self:start}
+  .wrap{gap:44px;padding-block:28px 48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<main class="wrap">
+  <header class="head">
+    <div class="head-text">
+      <p class="eyebrow">Harmony Life · Oasis, Koh Samui · wariant 2b · 27.11.2026</p>
+      <h1>Kawiarnia z piętrem</h1>
+      <p class="lead">Materiały do wizualizacji przebudowy kawiarni przy parkingu osiedla Oasis. Zdjęcie z drona, rysunki z wymiarami i gotowy prompt do ChatGPT.</p>
+      <dl class="spec">
+        <div><dt>Obrys</dt><dd>18,7 × 7,5 m</dd></div>
+        <div><dt>Kondygnacje</dt><dd>2</dd></div>
+        <div><dt>Wysokość</dt><dd>+7,25 m</dd></div>
+        <div><dt>Parter</dt><dd>kawiarnia, recepcja, coworking</dd></div>
+        <div><dt>Piętro</dt><dd>siłownia, Kids Club</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn" id="zip" data-dl type="button">Pobierz wszystko (ZIP, 7 MB)</button>
+        <button class="btn ghost" id="copy-top" type="button">Kopiuj prompt</button>
+      </div>
+      <p class="hint" id="dl-hint" hidden>Pobieranie nie działa w tym widoku. Kliknij obrazek, żeby otworzyć go w pełnym rozmiarze, i zapisz go prawym przyciskiem myszy.</p>
+    </div>
+    <figure class="elev" style="margin:0">
+      <svg viewBox="0 0 510 162" role="img" aria-label="Elewacja frontowa w skali: parter do +3,15 m, piętro od +3,40 m, attyka +7,25 m. Dzisiejsza kawiarnia i wille około +3,5 m.">
+        <defs>
+          <pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--hatch)" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <!-- skala 16 px = 1 m; ±0,00 na y=134 -->
+        <rect x="100" y="18" width="299.2" height="11.2" fill="var(--wall)" stroke="var(--muted)" stroke-width="1"/>
+        <rect x="100" y="29.2" width="299.2" height="50.4" fill="var(--wall)" stroke="var(--muted)" stroke-width="1"/>
+        <rect x="100" y="79.6" width="299.2" height="4" fill="var(--band)"/>
+        <rect x="100" y="83.6" width="299.2" height="50.4" fill="var(--wall)" stroke="var(--muted)" stroke-width="1"/>
+        <rect x="100" y="83.6" width="64" height="50.4" fill="url(#h)" opacity=".55"/>
+        <rect x="100" y="29.2" width="64" height="50.4" fill="url(#h)" opacity=".55"/>
+        <rect x="106" y="38" width="287" height="34" fill="var(--glass)"/>
+        <rect x="106" y="92" width="112" height="42" fill="var(--glass)"/>
+        <rect x="230" y="96" width="24" height="38" fill="var(--band)"/>
+        <rect x="266" y="92" width="127" height="42" fill="var(--glass)"/>
+        <line x1="0" y1="134" x2="510" y2="134" stroke="var(--fg)" stroke-width="1.2"/>
+        <line x1="8" y1="78" x2="399" y2="78" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="8" y="72" class="lbl-strong">dziś ok. +3,5</text>
+        <line x1="403" y1="18" x2="414" y2="18" stroke="var(--muted)"/>
+        <text x="418" y="22" class="lbl-strong">+7,25 attyka</text>
+        <line x1="403" y1="79.6" x2="414" y2="79.6" stroke="var(--muted)"/>
+        <text x="418" y="83.6" class="lbl">+3,40 piętro</text>
+        <line x1="403" y1="134" x2="414" y2="134" stroke="var(--muted)"/>
+        <text x="418" y="130" class="lbl">±0,00</text>
+        <line x1="100" y1="150" x2="399.2" y2="150" stroke="var(--muted)"/>
+        <line x1="100" y1="145" x2="100" y2="155" stroke="var(--muted)"/>
+        <line x1="164" y1="145" x2="164" y2="155" stroke="var(--muted)"/>
+        <line x1="399.2" y1="145" x2="399.2" y2="155" stroke="var(--muted)"/>
+        <text x="132" y="146" class="lbl" text-anchor="middle">+4,0</text>
+        <text x="282" y="146" class="lbl" text-anchor="middle">18,7 m</text>
+      </svg>
+      <figcaption>Elewacja frontowa w skali. Kreskowanie to nowe 4 m od zachodu. Nowy budynek jest mniej więcej dwa razy wyższy niż wille obok.</figcaption>
+    </figure>
+  </header>
+
+  <section aria-labelledby="h-jak">
+    <div class="sec-head">
+      <h2 id="h-jak">Jak to zrobić w ChatGPT</h2>
+    </div>
+    <ol class="steps">
+      <li><span>Pobierz paczkę ZIP i rozpakuj ją.</span></li>
+      <li><span>W nowej rozmowie w ChatGPT wgraj naraz 6 obrazków, w kolejności od 01 do 06.</span></li>
+      <li><span>W tej samej wiadomości wklej prompt (przycisk „Kopiuj prompt”) i wyślij.</span></li>
+      <li><span>Porównaj wynik z obrazkiem 03. Budynek ma stać w tym samym miejscu i mieć tę samą wysokość.</span></li>
+      <li><span>Jeśli ChatGPT zmieni wille, auta albo palmy, użyj edycji zaznaczonego obszaru: zaznacz pędzlem tylko pole C11–H14 i wyślij prompt jeszcze raz. Drobne poprawki wysyłaj po jednej, gotowe zdania są na dole strony.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-pliki">
+    <div class="sec-head">
+      <h2 id="h-pliki">Pliki, w kolejności wgrywania</h2>
+      <p>Kliknij obrazek, żeby go powiększyć.</p>
+    </div>
+    <ol class="files">
+      <li>
+        <button class="thumb" type="button" data-full="01-zdjecie-bazowe.png"><img src="podglad/01-zdjecie-bazowe.jpg" alt="Zdjęcie osiedla Oasis z drona, bez zaznaczeń" width="755" height="900"></button>
+        <div class="finfo">
+          <span class="fname"><b>01</b>zdjecie-bazowe.png</span>
+          <p>Zdjęcie do edycji. Ujęcie osiedla z drona, odręczne zaznaczenia usunięte.</p>
+          <span class="fmeta">1580 × 1884 px · 5,1 MB</span>
+          <button class="btn ghost small" type="button" data-dl data-file="01-zdjecie-bazowe.png">Pobierz</button>
+        </div>
+      </li>
+      <li>
+        <button class="thumb" type="button" data-full="02-wymiary-i-odleglosci.jpg"><img src="podglad/02-wymiary-i-odleglosci.jpg" alt="Zdjęcie z obrysem budynku, wymiarami i odległościami do sąsiednich działek" width="755" height="900" loading="lazy"></button>
+        <div class="finfo">
+          <span class="fname"><b>02</b>wymiary-i-odleglosci.jpg</span>
+          <p>Gdzie stoi budynek: obrys, wymiary, odległości do działek willi i siatka A–P / 1–19. Strefa zmian to pola C11–H14.</p>
+          <span class="fmeta">1580 × 1884 px · 0,7 MB</span>
+          <button class="btn ghost small" type="button" data-dl data-file="02-wymiary-i-odleglosci.jpg">Pobierz</button>
+        </div>
+      </li>
+      <li>
+        <button class="thumb" type="button" data-full="03-bryla-w-perspektywie.jpg"><img src="podglad/03-bryla-w-perspektywie.jpg" alt="Bryła nowego budynku wrysowana w zdjęcie z drona" width="755" height="900" loading="lazy"></button>
+        <div class="finfo">
+          <span class="fname"><b>03</b>bryla-w-perspektywie.jpg</span>
+          <p>Bryła wrysowana w zdjęcie: miejsce, wielkość i wysokość budynku. Do tego obrazka porównujesz wynik.</p>
+          <span class="fmeta">1580 × 1884 px · 0,8 MB</span>
+          <button class="btn ghost small" type="button" data-dl data-file="03-bryla-w-perspektywie.jpg">Pobierz</button>
+        </div>
+      </li>
+      <li>
+        <button class="thumb" type="button" data-full="04-elewacje-przekroj-rzedne.jpg"><img src="podglad/04-elewacje-przekroj-rzedne.jpg" alt="Arkusz z elewacjami, przekrojem i tabelą rzędnych" width="893" height="900" loading="lazy"></button>
+        <div class="finfo">
+          <span class="fname"><b>04</b>elewacje-przekroj-rzedne.jpg</span>
+          <p>Elewacja frontowa i tylna, przekrój do sąsiedniej willi i tabela rzędnych wysokości.</p>
+          <span class="fmeta">2400 × 2420 px · 0,4 MB</span>
+          <button class="btn ghost small" type="button" data-dl data-file="04-elewacje-przekroj-rzedne.jpg">Pobierz</button>
+        </div>
+      </li>
+      <li>
+        <button class="thumb" type="button" data-full="05-rzuty-parter-pietro.jpg"><img src="podglad/05-rzuty-parter-pietro.jpg" alt="Rzuty parteru i piętra" width="794" height="900" loading="lazy"></button>
+        <div class="finfo">
+          <span class="fname"><b>05</b>rzuty-parter-pietro.jpg</span>
+          <p>Układ pomieszczeń. Parter: kawiarnia, hol z recepcją, coworking. Piętro: siłownia, przebieralnie, Kids Club.</p>
+          <span class="fmeta">1580 × 1790 px · 0,2 MB</span>
+          <button class="btn ghost small" type="button" data-dl data-file="05-rzuty-parter-pietro.jpg">Pobierz</button>
+        </div>
+      </li>
+      <li>
+        <button class="thumb" type="button" data-full="06-model-3d-styl.jpg"><img src="podglad/06-model-3d-styl.jpg" alt="Dwa widoki modelu 3D budynku" width="900" height="315" loading="lazy"></button>
+        <div class="finfo">
+          <span class="fname"><b>06</b>model-3d-styl.jpg</span>
+          <p>Styl i materiały z modelu 3D: biały tynk, grafitowy pas stropu, drewno tekowe, czarne ramy okien.</p>
+          <span class="fmeta">2400 × 840 px · 0,2 MB</span>
+          <button class="btn ghost small" type="button" data-dl data-file="06-model-3d-styl.jpg">Pobierz</button>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-prompt">
+    <div class="sec-head">
+      <h2 id="h-prompt">Prompt do ChatGPT</h2>
+      <p>Po angielsku, bo modele obrazowe lepiej go rozumieją. Wklej go po obrazkach, w tej samej wiadomości.</p>
+    </div>
+    <div class="prompt-box">
+      <div class="prompt-bar"><span>prompt · ok. 620 słów</span><button class="btn small" id="copy-prompt" type="button">Kopiuj prompt</button></div>
+      <pre id="prompt">Edit image 1 (aerial drone visualization of a tropical villa estate). It must stay the same photo: same camera angle, framing, lighting, time of day, colours, vegetation, roads, every villa, the row of parked cars along the road, and the long building at the bottom. Change only the area inside the yellow dashed outline in image 2 (grid cells C11 to H14). Images 2 to 6 are technical references only. Do not copy their colours, lines, labels or text into the result.
+
+What to build: replace today's single-storey flat-roof cafe building (next to the car park at the bottom left of the estate) with a two-storey building on the same spot.
+
+Placement and size (image 2, image 3):
+- Footprint 18.7 m long and 7.5 m deep, parallel to the existing cafe.
+- The back wall, the front wall and the east wall stay exactly on today's lines. The building grows only upward and about 4 m to the west (to the left), over the spot where a palm tree and parked scooters stand today. Remove that palm and the scooters.
+- Do not touch the villa plots: about 0.9 m behind the building is the boundary wall and hedge of the villas, about 1.5 m east of it is the hedge of the villa garden. Both stay exactly as they are.
+- In front, keep 1 to 2 m of paving between the facade and the parked cars. Do not move or remove any car.
+- West of the building, keep the drive aisle about 5 m wide, to the cars parked along the west boundary wall.
+- Image 3 shows the exact massing drawn into the photo. Keep its position, size and height, and make it photorealistic.
+
+Heights (image 4), measured from the paving in front of the building:
+- Ground floor 0 to +3.15 m, dark slab band +3.15 to +3.40 m, upper floor +3.40 to +6.55 m, flat roof +6.80 m, parapet +7.25 m (top of the building).
+- Today's cafe is about +3.5 m high and the nearby villas are about +3.5 to +4.0 m, so the new building is roughly twice as tall as the villas around it. Its roof hides part of the villa terraces right behind it in this view.
+
+Architecture (image 4, image 6), same style as the estate:
+- White rendered walls, a dark charcoal band at the first-floor slab, flat dark-grey roof with a white parapet, roof overhang about 1.0 m over the front with a teak soffit, slim black window frames.
+- Front facade facing the car park:
+  - Ground floor, from west to east:
+    - a fully glazed cafe front with a glass door;
+    - the main entrance in the middle, with a teak-clad panel next to it;
+    - a separate glazed coworking room at the east end.
+  - Upper floor: large windows almost the full width, a gym at the west end and a bright kids club at the east end.
+- West end: glazing and a door into the cafe, with three or four small outdoor tables on the paving.
+- Back facade facing the villas: plain wall on the ground floor. On the upper floor, only high narrow windows (sill 1.85 m above the floor) behind vertical teak louvres. No balconies and no large glazing toward the villas.
+- East wall: plain white render.
+- Small air-conditioning units on the roof, set back from the edge.
+
+Light and finish: match the sun direction, soft shadows and colour grading of the original image. The new building casts a shadow consistent with the other buildings. Photorealistic, same rendering style as the rest of the image. No text, labels, grid lines or coloured overlays in the result.</pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <div class="sec-head">
+      <h2 id="h-fix">Poprawki po pierwszym wyniku</h2>
+      <p>Wysyłaj po jednej, krótko.</p>
+    </div>
+    <ul class="fixes">
+      <li><div><p class="en">Keep everything outside the building exactly as in image 1. Only the building area may change.</p><p class="pl">Wszystko poza budynkiem ma zostać bez zmian.</p></div><button class="btn ghost small" type="button" data-copy>Kopiuj</button></li>
+      <li><div><p class="en">The building is too low/too high: the parapet is at +7.25 m, about twice the height of the villas behind it.</p><p class="pl">Budynek za niski albo za wysoki. Przed wysłaniem zostaw tylko jedno: too low albo too high.</p></div><button class="btn ghost small" type="button" data-copy>Kopiuj</button></li>
+      <li><div><p class="en">Move the building back to the position shown in image 3. The back and east walls stay on today's lines.</p><p class="pl">Przesuń budynek na miejsce z obrazka 03.</p></div><button class="btn ghost small" type="button" data-copy>Kopiuj</button></li>
+      <li><div><p class="en">Bring back the parked cars in front of the building exactly as in image 1.</p><p class="pl">Przywróć auta zaparkowane przed budynkiem.</p></div><button class="btn ghost small" type="button" data-copy>Kopiuj</button></li>
+      <li><div><p class="en">Toward the villas: only high windows with teak louvres on the upper floor, no large glass.</p><p class="pl">Od strony willi na piętrze tylko wysokie okna z drewnianymi żaluzjami.</p></div><button class="btn ghost small" type="button" data-copy>Kopiuj</button></li>
+      <li><div><p class="en">Remove all text, numbers and lines from the image.</p><p class="pl">Usuń z obrazu napisy, liczby i linie.</p></div><button class="btn ghost small" type="button" data-copy>Kopiuj</button></li>
+    </ul>
+  </section>
+
+  <footer class="notes">
+    <p>Wymiary budynku pochodzą z koncepcji i modelu 3D. Odległości do sąsiednich działek to szacunek z wizualizacji (±15%), nie pomiar geodezyjny.</p>
+    <p>To wczesna koncepcja, nie projekt budowlany. Obraz z ChatGPT to wizualizacja i tak go podpisujemy.</p>
+  </footer>
+</main>
+
+<dialog id="lb" aria-labelledby="lb-title">
+  <div class="lb-bar"><span id="lb-title"></span><button class="x" type="button" id="lb-close">Zamknij</button></div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" alt=""></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+  var ALL = ["00-PROMPT-chatgpt.txt","01-zdjecie-bazowe.png","02-wymiary-i-odleglosci.jpg","03-bryla-w-perspektywie.jpg","04-elewacje-przekroj-rzedne.jpg","05-rzuty-parter-pietro.jpg","06-model-3d-styl.jpg"];
+  var toast = document.getElementById("toast"), tt;
+  function say(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ toast.hidden = true; }, 4500); }
+
+  var dlReady = (window.claude && typeof window.claude.use === "function")
+    ? window.claude.use("downloads").catch(function(){ return null; })
+    : Promise.resolve(null);
+  function noDownloads(){
+    document.querySelectorAll("[data-dl]").forEach(function(b){ b.hidden = true; });
+    document.getElementById("dl-hint").hidden = false;
+  }
+  dlReady.then(function(d){ if(!d) noDownloads(); });
+
+  function errMsg(e){
+    var c = e && e.code;
+    if (c === "declined") return "Anulowano pobieranie.";
+    if (c === "rate_limited") return "Poczekaj chwilę i spróbuj jeszcze raz.";
+    if (c === "host_unavailable") return "Ta aplikacja nie zapisuje plików. Otwórz stronę w przeglądarce na komputerze.";
+    if (c === "unavailable" || c === "not_granted" || c === "capability_disabled" || c === "capability_removed") { noDownloads(); return "Pobieranie nie działa w tym widoku."; }
+    return "Nie udało się pobrać. Powiększ obrazek i zapisz go prawym przyciskiem myszy.";
+  }
+  function getBlob(name){
+    return fetch("pliki/" + encodeURIComponent(name)).then(function(r){ if(!r.ok) throw new Error("fetch"); return r.blob(); });
+  }
+
+  document.querySelectorAll("[data-file]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.getAttribute("data-file");
+      btn.disabled = true;
+      dlReady.then(function(d){
+        if(!d) return;
+        return getBlob(name).then(function(blob){ return d.save({filename: name, data: blob}); })
+          .then(function(){ say("Zapisano " + name + "."); });
+      }).catch(function(e){ say(errMsg(e)); }).then(function(){ btn.disabled = false; });
+    });
+  });
+
+  var zipBtn = document.getElementById("zip");
+  zipBtn.addEventListener("click", function(){
+    if (typeof JSZip === "undefined") { say("Nie udało się przygotować paczki. Pobierz pliki pojedynczo."); return; }
+    zipBtn.disabled = true;
+    say("Przygotowuję paczkę ZIP…");
+    dlReady.then(function(d){
+      if(!d) return;
+      var zip = new JSZip(), dir = zip.folder("pakiet-chatgpt-oasis-2b");
+      return Promise.all(ALL.map(function(n){ return getBlob(n).then(function(b){ dir.file(n, b); }); }))
+        .then(function(){ return zip.generateAsync({type: "blob", compression: "STORE"}); })
+        .then(function(blob){ return d.save({filename: "pakiet-chatgpt-oasis-2b.zip", data: blob}); })
+        .then(function(){ say("Zapisano paczkę ZIP."); });
+    }).catch(function(e){ say(errMsg(e)); }).then(function(){ zipBtn.disabled = false; });
+  });
+
+  function selectText(el){
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  function copy(text, el){
+    var p;
+    try { p = navigator.clipboard.writeText(text); } catch(e) { p = Promise.reject(e); }
+    p.then(function(){ say("Skopiowano."); }, function(){ selectText(el); say("Tekst zaznaczony. Skopiuj go skrótem Cmd+C (Mac) lub Ctrl+C."); });
+  }
+  var pre = document.getElementById("prompt");
+  document.getElementById("copy-top").addEventListener("click", function(){ copy(pre.textContent, pre); });
+  document.getElementById("copy-prompt").addEventListener("click", function(){ copy(pre.textContent, pre); });
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){ var en = btn.parentNode.querySelector(".en"); copy(en.textContent, en); });
+  });
+
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbBody = document.getElementById("lb-body");
+  document.querySelectorAll(".thumb").forEach(function(t){
+    t.addEventListener("click", function(){
+      var name = t.getAttribute("data-full");
+      lbBody.classList.remove("zoom");
+      lbImg.src = "pliki/" + encodeURIComponent(name);
+      lbImg.alt = t.querySelector("img").alt;
+      document.getElementById("lb-title").textContent = name;
+      if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+    });
+  });
+  lbImg.addEventListener("click", function(){ lbBody.classList.toggle("zoom"); });
+  document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+})();
+</script>

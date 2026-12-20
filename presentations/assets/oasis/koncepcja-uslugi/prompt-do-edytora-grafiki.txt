@@ -1,0 +1,19 @@
+PROMPT DO EDYTORA GRAFIKI (np. Higgsfield, Nano Banana, Photoshop Generative Fill)
+
+Załącz dwa obrazy: wizualizację osiedla (najlepiej bez odręcznych zaznaczeń)
+oraz schemat koncepcja-strefa-przy-drodze.jpg jako odniesienie, gdzie co stoi.
+Prompt po angielsku, bo modele obrazowe lepiej go rozumieją.
+
+---
+
+Edit this aerial drone visualization of a tropical villa estate. Keep the camera angle, framing, lighting, time of day, vegetation, roads and every other villa exactly as they are, at the same scale and proportions. Change only the zone next to the public road at the bottom left of the estate, following the reference sketch:
+
+1. The long single-storey villa at the bottom of the estate, next to the road (red area A in the sketch): turn it into a two-storey commercial building on the same footprint. Same architecture as the rest of the estate: white rendered walls, flat dark-grey roof, warm timber accents, large black-framed glazing. Shopfronts on the ground floor facing the road.
+
+2. The flat-roof cafe building next to the parking area (green area B): move it toward the road, onto the row of parked cars, leaving only a narrow strip about 3 m wide along the road with parked scooters and motorbikes. Make it slightly larger, about 19 by 7.5 m, and two storeys high, same architecture, with an open cafe front and glazing on the ground floor facing the road. Remove the row of parked cars.
+
+3. Behind the cafe, where it stood before, and on the paved lot along the west boundary wall (blue area C): add a compact two-level car park in the same white and dark-grey style, with timber slat screens on the open sides and a few cars visible on the upper deck.
+
+4. Connect the upper floor of the cafe with the upper deck of the car park by a covered bridge over the estate entrance road (yellow hatched area), so that cars drive into the estate through a covered passage underneath.
+
+Photorealistic, same rendering style as the original image. No text, labels or colored overlays in the result.

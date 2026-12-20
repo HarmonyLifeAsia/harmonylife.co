@@ -1,0 +1,17 @@
+PROMPT DO EDYTORA GRAFIKI · WARIANT 2b (kawiarnia z piętrem na swoim miejscu)
+
+Załącz wizualizację osiedla (najlepiej bez odręcznych zaznaczeń) oraz schemat
+koncepcja-wariant-2-kawiarnia-z-pietrem.jpg jako odniesienie, gdzie stoi budynek.
+Prompt po angielsku, bo modele obrazowe lepiej go rozumieją.
+
+---
+
+Edit this aerial drone visualization of a tropical villa estate. Keep the camera angle, framing, lighting, time of day, vegetation, roads, the row of parked cars along the road and every villa exactly as they are, at the same scale and proportions.
+
+Change only the flat-roof cafe building next to the parking area at the bottom left of the estate (green area in the reference sketch):
+1. Keep it in the same place. Extend it about 4 m to the left (west), over the spot where scooters and palm trees stand now, so it becomes about 19 by 7.5 m.
+2. Add a second storey on the same footprint. Same architecture as the estate: white rendered walls, flat dark-grey roof, warm timber accents, black-framed glazing.
+3. Ground floor facing the parking: a glazed cafe front with a few outdoor tables at the west end, a main entrance in the middle, and a separate glazed coworking room at the east end.
+4. Upper floor: large windows toward the parking and the road, with gym equipment visible at the west end and a bright kids club at the east end. Toward the villas behind the building, only high narrow windows or timber louvres, no large glazing.
+
+Photorealistic, same rendering style as the original image. No text, labels or colored overlays in the result.

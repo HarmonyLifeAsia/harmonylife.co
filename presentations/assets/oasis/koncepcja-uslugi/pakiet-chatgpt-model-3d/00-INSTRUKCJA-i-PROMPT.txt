@@ -1,0 +1,43 @@
+PAKIET DLA CHATGPT · osiedle Oasis z kawiarnią 2b (rozbudowa o 1 m) · 29.11.2026
+
+CO JEST W FOLDERZE
+  01-wizualizacja-do-edycji.jpg     zdjęcie do edycji: oryginalna wizualizacja osiedla, kawiarnia 2b wstawiona
+                                    we właściwym miejscu, wielkości i wysokości (reszta zdjęcia nietknięta)
+  02-model-3d-od-drogi.png          model 3D: widok z tej samej strony co zdjęcie
+  03-model-3d-kawiarnia.png         model 3D: kawiarnia z bliska, w otoczeniu
+  04-model-3d-calosc.png            model 3D: całe osiedle
+  05-model-3d-z-gory.png            model 3D: z góry (północ u góry)
+  06-styl-elewacji-kawiarni.jpg     wygląd elewacji kawiarni (z wcześniejszego wyniku ChatGPT, wielkość tam jest zła)
+  model-3d/model-3d-osiedla.html    interaktywny model 3D: otwórz dwuklikiem w przeglądarce (potrzebny internet).
+                                    Online: https://claude.ai/artifact/SKUE8Qs4cPs3fT3RquHmoC
+Do ChatGPT wgrywasz tylko obrazki 01–06. Pliku HTML ChatGPT nie wyświetli jako modelu.
+
+JAK TO ZROBIĆ
+  1. Nowa rozmowa w ChatGPT. Wgraj obrazki 01–06 w tej kolejności, w jednej wiadomości.
+  2. Wklej PROMPT poniżej i wyślij.
+  3. Sprawdź wynik:
+     - 4 kolumny willi, po lewej duże wille z basenami (9–16),
+     - domy sąsiadów po prawej, auta i palmy jak na zdjęciu 01,
+     - kawiarnia w tym samym miejscu, mniej więcej 2 razy wyższa od willi, nie wyższa
+       (z drona widać głównie jej dach, elewacja jest krótka przez perspektywę).
+  4. Jeśli ChatGPT znowu przerysuje całe osiedle: kliknij w rozmowie obrazek 01, wybierz edycję
+     z zaznaczaniem (pędzel), zamaluj tylko kawiarnię i wklej PROMPT KRÓTKI z dołu pliku.
+  5. Wynik to wizualizacja. Publikowany zawsze z podpisem „wizualizacja”.
+
+====================================================================== PROMPT
+
+Image 1 is an aerial visualization of a real villa estate on Koh Samui. A new two-storey cafe building has been added at the bottom left, next to the car park: the building with a dark flat roof, a white parapet and a glazed front. Make this new building photorealistic so it blends perfectly into the image: same sunlight, shadows, colours, sharpness and rendering quality as the villas around it.
+
+Keep the building exactly where it is, with the same size, height and shape. It is about twice as tall as the villas. Seen from the drone, mostly its flat roof is visible and the front facade looks short because of the perspective. Do not make it taller, longer or wider, and do not move it.
+
+Front facade facing the car park: on the ground floor a glazed cafe with warm interior light, the main entrance with a teak panel and a coworking room at the right end; on the upper floor large windows with gym equipment and a colourful kids club. A dark charcoal band between the floors, a thin teak edge under the white parapet, black window frames, small air-conditioning units on the roof.
+
+Keep everything else exactly as in image 1: all villas (four columns of villas, including the large villas with pools on the left), roads, walls, parked cars, scooters, palms, the jungle and the neighbouring houses. Do not add, remove or move anything.
+
+Images 2 to 5 are screenshots of the 3D model of this estate. They show the true shapes and proportions; use them only as a reference. Image 6 shows the wanted style of the cafe facade (glass, timber, gym and kids club), but its size is wrong, so do not copy its size.
+
+Photorealistic, same style as the rest of image 1. No text, labels or overlays.
+
+====================================================================== PROMPT KRÓTKI (edycja z zaznaczeniem, zamalowana tylko kawiarnia)
+
+Make the selected building photorealistic, in the same light and style as the rest of the image, with the facade style from image 6. Keep its exact position, size, height and shape. Do not change anything outside the selected area.

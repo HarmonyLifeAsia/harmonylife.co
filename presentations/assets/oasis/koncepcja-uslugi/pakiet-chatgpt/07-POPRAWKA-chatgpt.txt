@@ -1,0 +1,52 @@
+POPRAWKA DLA CHATGPT · przywrócić wille 9–16, kawiarnia z rozbudową o 1 m · 29.11.2026
+
+CO SIĘ STAŁO
+Pierwszy wynik (wynik-chatgpt-1.webp) przerysował całe osiedle. Zostały 3 kolumny zabudowy zamiast 4.
+Brakuje dużych willi z basenami po lewej stronie zdjęcia (wille 9–16). Tego obrazu nie publikujemy.
+
+CO WGRAĆ (nowa rozmowa, jedna wiadomość, w tej kolejności)
+  1. 01-zdjecie-bazowe.png        zdjęcie do edycji, wszystkie wille na miejscu
+  2. poprawka-03-bryla-1m.jpg     miejsce, wielkość i wysokość nowej kawiarni (rozbudowa tylko o 1 m)
+  3. wynik-chatgpt-1.webp         tylko wygląd nowej kawiarni (reszta tego obrazu jest błędna)
+Potem wklej PROMPT poniżej i wyślij.
+
+JAK SPRAWDZIĆ WYNIK
+  - Policz kolumny zabudowy: mają być 4, a po lewej stronie duże wille z basenami.
+  - Kawiarnia stoi w tym samym miejscu co dziś, ma 2 kondygnacje i jest tylko trochę dłuższa.
+  - Auta przed kawiarnią, palmy i reszta osiedla wyglądają jak na zdjęciu 1.
+Jeśli ChatGPT znowu zmieni osiedle: kliknij w rozmowie zdjęcie 1, wybierz edycję z zaznaczaniem
+(pędzel), zamaluj tylko kawiarnię i kawałek parkingu wokół niej, wklej PROMPT Z ZAZNACZENIEM i wyślij.
+Wynik to wizualizacja. Publikowany zawsze z podpisem „wizualizacja”.
+
+====================================================================== PROMPT
+
+Edit image 1. Image 1 is an aerial visualization of a real villa estate and it must stay exactly the same: same camera angle, framing, light and colours, and the same number and position of every villa, including the full column of large villas with pools along the left side of the estate. Keep all roads, white boundary walls, parked cars, palms and the jungle around. Do not add, remove, merge or move any villa.
+
+Change only one building: the flat-roof cafe next to the car park near the bottom of image 1. Replace it with the new two-storey building shown as a grey massing in image 2, at exactly that position, size and height. It is only about 1 m longer than today's cafe. The top of its parapet is about 7.25 m above the paving, roughly twice the height of the villas around it. Keep the parked cars in front of it.
+
+Make the new building look like the new cafe in image 3: white render, a dark charcoal band between the floors, a flat dark-grey roof with a white parapet, teak timber accents and black window frames. Ground floor facing the car park: a glazed cafe front with a few outdoor tables, the main entrance with a teak panel, and a separate glazed coworking room at the right end. Upper floor: large windows with gym equipment on the left and a bright, colourful kids club on the right. Toward the villas behind it, only high narrow windows with teak louvres.
+
+Use image 3 only as a style reference for this one building. Do not copy the layout of the estate from image 3, because image 3 is missing a column of villas.
+
+Photorealistic, same rendering style as image 1. No text, labels, grid lines or coloured overlays.
+
+====================================================================== PROMPT Z ZAZNACZENIEM (gdy zamalujesz pędzlem tylko kawiarnię)
+
+Replace only the selected building with a two-storey building at the position, size and height shown in image 2, in the style of the new cafe in image 3. Keep the parked cars. Do not change anything outside the selected area. Photorealistic, same style and light as the rest of the image.
+
+====================================================================== POPRAWKA 2 · skrócić kawiarnię (wynik-chatgpt-2.webp)
+
+Wynik 2 (29.11): osiedle jest całe, zmieniła się tylko kawiarnia. Budynek wyszedł jednak o ok. połowę dłuższy
+niż dzisiejsza kawiarnia (ok. 7 m więcej zamiast 1 m) i lewym końcem dochodzi do aut przy murze.
+W tej samej rozmowie kliknij wynik, wybierz edycję z zaznaczaniem, zamaluj nowy budynek razem z miejscem
+na lewo od niego i wklej:
+
+Shorten the selected building. Keep its right end exactly where it is and move its left end to the position shown in image 2, so the building is only about 1 m longer than the old one-storey cafe in image 1. Where the building becomes shorter, show the paved parking aisle with two or three parked scooters, as in image 1. Keep the same two-storey design, materials and facade as now. Do not change anything outside the selected area.
+
+====================================================================== POPRAWKA 3 · wyrównać lewy koniec (wynik-chatgpt-3.png)
+
+Wynik 3 (29.11): osiedle całe, skutery i przejazd do aut przy murze są. Budynek jest nadal ok. 4 m dłuższy
+od dzisiejszej kawiarni (jak w pierwszej koncepcji), a nie 1 m. ChatGPT nie trzyma się liczb, więc opisz
+położenie: zamaluj pędzlem lewą część budynku razem ze skuterami i wklej:
+
+Make the selected building shorter. Its left end must be at the same place as the left end of the old one-storey cafe in image 1, so the scooters stand on the paved area right next to the building. Keep the right end, the two-storey design, materials and facade unchanged. Do not change anything outside the selected area.

@@ -1,0 +1,739 @@
+<title>Budynek kawiarni Oasis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Układ: model 3D na całym ekranie, nad nim trzy pływające elementy:
+     nazwa (lewy górny róg), metraże (prawa strona), przełącznik widoków (dół, pod kciukiem). */
+  :root {
+    --bg: #e9ecef;          /* niebo za modelem */
+    --scene: #dfe6ea;
+    --fog: #e6ebee;
+    --panel: rgba(250, 248, 244, 0.92);
+    --panel-line: rgba(26, 26, 46, 0.12);
+    --fg: #1a1a2e;          /* granat marki */
+    --muted: #5d5f73;
+    --gold: #a8894f;        /* złoto marki, ciemniejsze na jasnym tle */
+    --gold-soft: rgba(201, 168, 118, 0.22);
+    --label-bg: rgba(26, 26, 46, 0.84);
+    --label-fg: #f5f0e8;
+    --c-cafe: #c9a876; --c-cw: #4f8fcb; --c-rec: #8b8b9e; --c-kids: #e07a5f; --c-gym: #3f9d6b; --c-core: #b7ae9f;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161a26; --scene: #1b2131; --fog: #1b2131;
+      --panel: rgba(26, 28, 42, 0.9); --panel-line: rgba(245, 240, 232, 0.12);
+      --fg: #f5f0e8; --muted: #b3b1bd; --gold: #d8bb8a; --gold-soft: rgba(201, 168, 118, 0.18);
+      --label-bg: rgba(245, 240, 232, 0.92); --label-fg: #1a1a2e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161a26; --scene: #1b2131; --fog: #1b2131;
+    --panel: rgba(26, 28, 42, 0.9); --panel-line: rgba(245, 240, 232, 0.12);
+    --fg: #f5f0e8; --muted: #b3b1bd; --gold: #d8bb8a; --gold-soft: rgba(201, 168, 118, 0.18);
+    --label-bg: rgba(245, 240, 232, 0.92); --label-fg: #1a1a2e;
+    color-scheme: dark;
+  }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); overflow: hidden; }
+  #app { position: relative; height: 100%; width: 100%; }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+  .label {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, -100%);
+    background: var(--label-bg); color: var(--label-fg); border-radius: 7px;
+    padding: 5px 9px 5px 8px; font-size: 12px; line-height: 1.25; white-space: nowrap;
+    display: flex; gap: 7px; align-items: flex-start; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    will-change: transform;
+  }
+  .label::after {
+    content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px;
+    background: var(--label-bg); transform: translateX(-50%) rotate(45deg); border-radius: 2px; z-index: -1;
+  }
+  .label i { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex: none; }
+  .label b { font-weight: 600; display: block; }
+  .label span { opacity: 0.78; font-variant-numeric: tabular-nums; }
+  .label.small { font-size: 11px; padding: 4px 8px; }
+
+  .hud {
+    position: absolute; inset: 0; pointer-events: none;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 12px;
+  }
+  .card {
+    pointer-events: auto; background: var(--panel); border: 1px solid var(--panel-line);
+    border-radius: 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 28px rgba(16, 18, 30, 0.12);
+  }
+  .title { grid-column: 1; grid-row: 1; justify-self: start; padding: 12px 16px 13px; max-width: 30rem; min-width: 0; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.15; margin: 4px 0 4px; text-wrap: balance; }
+  .sub { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+  .areas { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 18.5rem; padding: 14px 16px 12px; max-height: 100%; overflow: auto; }
+  .areas h2 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; font-weight: 600; }
+  .floor { margin: 0 0 12px; }
+  .floor h3 { font-size: 13px; margin: 0 0 6px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .floor h3 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .floor ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .floor li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 13px; }
+  .floor li i { width: 10px; height: 10px; border-radius: 3px; align-self: center; }
+  .floor li em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .total { border-top: 1px solid var(--panel-line); padding-top: 10px; display: grid; gap: 3px; font-size: 13px; }
+  .total strong { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
+  .note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin: 10px 0 0; }
+
+  .controls { grid-column: 1 / -1; grid-row: 3; justify-self: center; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 6px; }
+  .seg { display: flex; gap: 4px; }
+  .controls button {
+    font: inherit; font-size: 14px; font-weight: 500; color: var(--fg); background: transparent;
+    border: 1px solid transparent; border-radius: 8px; padding: 9px 14px; cursor: pointer; min-height: 40px;
+  }
+  .controls button:hover { background: var(--gold-soft); }
+  .controls button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .controls button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .controls .sep { width: 1px; align-self: stretch; background: var(--panel-line); margin: 4px 2px; }
+  #toggleAreas { display: none; }
+
+  .hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(78px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--muted); pointer-events: none; text-align: center; }
+  .fail { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .hud { grid-template-columns: minmax(0, 1fr); }
+    .title { max-width: 100%; padding: 10px 13px 11px; }
+    .sub { font-size: 12px; }
+    .areas { grid-column: 1; grid-row: 2; justify-self: stretch; width: auto; max-height: 52vh; }
+    #toggleAreas { display: inline-block; }
+    .controls button { padding: 8px 11px; font-size: 13px; }
+    .hint { display: none; }
+    .label { font-size: 11px; padding: 4px 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div id="app">
+  <div id="stage" aria-label="Model 3D budynku kawiarni. Przeciągnij, aby obrócić, kółkiem lub dwoma palcami przybliż."></div>
+  <div id="labels"></div>
+
+  <div class="hud">
+    <header class="card title">
+      <div class="eyebrow">Harmony Life Oasis · wariant 2b</div>
+      <h1>Budynek kawiarni z piętrem</h1>
+      <p class="sub">Model poglądowy. Parter: kawiarnia, recepcja, coworking. Piętro: siłownia i Kids Club.</p>
+    </header>
+
+    <aside class="card areas" id="areas">
+      <h2>Metraże</h2>
+      <div class="floor">
+        <h3>Parter <span>140 m² brutto</span></h3>
+        <ul>
+          <li><i style="background:var(--c-cafe)"></i>Kawiarnia z barem<em>57 m²</em></li>
+          <li><i style="background:var(--c-cw)"></i>Coworking<em>41 m²</em></li>
+          <li><i style="background:var(--c-rec)"></i>Hol z recepcją<em>11 m²</em></li>
+          <li><i style="background:var(--c-core)"></i>Schody<em>10 m²</em></li>
+          <li><i style="background:var(--c-core)"></i>WC z holu i WC coworkingu<em>7,5 m²</em></li>
+        </ul>
+      </div>
+      <div class="floor">
+        <h3>Piętro <span>140 m² brutto</span></h3>
+        <ul>
+          <li><i style="background:var(--c-gym)"></i>Siłownia<em>57 m²</em></li>
+          <li><i style="background:var(--c-kids)"></i>Kids Club<em>41 m²</em></li>
+          <li><i style="background:var(--c-rec)"></i>Hol z szafkami<em>11 m²</em></li>
+          <li><i style="background:var(--c-core)"></i>Schody<em>10 m²</em></li>
+          <li><i style="background:var(--c-core)"></i>Przebieralnia i WC Kids Clubu<em>7,5 m²</em></li>
+        </ul>
+      </div>
+      <div class="total">
+        <span>Razem dwie kondygnacje</span>
+        <strong>ok. 280 m²</strong>
+        <span>18,7 × 7,5 m · wysokość ok. 7,5 m</span>
+      </div>
+      <p class="note">Wymiary odczytane z wizualizacji osiedla, dokładność ok. ±15%. Materiały jak na osiedlu: biały tynk, ciemny dach, drewno tekowe.</p>
+    </aside>
+
+    <nav class="card controls" aria-label="Widok modelu">
+      <div class="seg" role="group" aria-label="Kondygnacje">
+        <button type="button" id="v-calosc" data-view="calosc" aria-pressed="true">Całość</button>
+        <button type="button" id="v-pietro" data-view="pietro" aria-pressed="false">Piętro</button>
+        <button type="button" id="v-parter" data-view="parter" aria-pressed="false">Parter</button>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="toggleLabels" aria-pressed="true">Opisy</button>
+      <button type="button" id="toggleAreas" aria-pressed="false" aria-controls="areas">Metraże</button>
+    </nav>
+  </div>
+  <div class="hint" id="hint">Przeciągnij, aby obrócić · kółko przybliża · prawy przycisk przesuwa</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  'use strict'
+  const stage = document.getElementById('stage')
+  const labelLayer = document.getElementById('labels')
+  if (!window.THREE || !THREE.OrbitControls) {
+    stage.innerHTML = '<div class="fail">Nie udało się wczytać biblioteki 3D. Odśwież stronę.</div>'
+    return
+  }
+
+  // ── Wymiary budynku (metry). x: zachód → wschód, z: tył (działki willi) → front (parking), y: wysokość.
+  const L = 18.7, D = 7.5, WALL = 0.2
+  const GF_TOP = 3.15, SLAB_TOP = 3.4, UF_TOP = 6.55, ROOF_TOP = 6.8, PARAPET = 7.25
+
+  let renderer
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false })
+  } catch (e) {
+    stage.innerHTML = '<div class="fail">Ta przeglądarka nie wyświetla grafiki 3D (WebGL).</div>'
+    return
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.outputEncoding = THREE.sRGBEncoding
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.05
+  stage.appendChild(renderer.domElement)
+
+  const scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 400)
+  const controls = new THREE.OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.dampingFactor = 0.08
+  controls.minDistance = 6
+  controls.maxDistance = 80
+  controls.maxPolarAngle = Math.PI * 0.49
+  controls.target.set(L / 2, 2.6, D / 2)
+
+  // ── Materiały
+  const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear()
+  const M = (hex, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: lin(hex), roughness: 0.85, metalness: 0 }, o))
+
+  function canvasTex(draw, w = 256, h = 256, rx = 1, ry = 1) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h
+    draw(c.getContext('2d'), w, h)
+    const t = new THREE.CanvasTexture(c)
+    t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry)
+    t.anisotropy = 4
+    return t
+  }
+  const teakTex = canvasTex((g, w, h) => {
+    g.fillStyle = '#9a6a3c'; g.fillRect(0, 0, w, h)
+    for (let i = 0; i < 26; i++) {
+      const x = (i / 26) * w
+      g.fillStyle = i % 2 ? 'rgba(70,40,15,0.22)' : 'rgba(255,220,170,0.10)'
+      g.fillRect(x, 0, w / 26 - 1, h)
+    }
+    for (let i = 0; i < 90; i++) {
+      g.strokeStyle = 'rgba(60,35,15,0.18)'; g.lineWidth = 1
+      const x = Math.random() * w
+      g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 4, h * 0.3, x - 4, h * 0.6, x + 2, h); g.stroke()
+    }
+  }, 256, 256, 6, 1)
+  const stoneTex = canvasTex((g, w, h) => {
+    g.fillStyle = '#b8aa94'; g.fillRect(0, 0, w, h)
+    for (let i = 0; i < 70; i++) {
+      const x = Math.random() * w, y = Math.random() * h, s = 18 + Math.random() * 34
+      g.fillStyle = `rgba(${150 + Math.random() * 60},${135 + Math.random() * 50},${110 + Math.random() * 40},0.85)`
+      g.beginPath(); g.ellipse(x, y, s, s * 0.6, Math.random() * 3, 0, Math.PI * 2); g.fill()
+      g.strokeStyle = 'rgba(80,70,55,0.35)'; g.stroke()
+    }
+  }, 256, 256, 2, 1)
+
+  const mat = {
+    render: M('#f1eee8', { roughness: 0.95 }),
+    renderIn: M('#ece8e1', { roughness: 0.95 }),
+    slab: M('#e4e0d9'),
+    band: M('#2c2d33', { roughness: 0.7 }),
+    roof: M('#3a3c42', { roughness: 0.9 }),
+    teak: new THREE.MeshStandardMaterial({ map: teakTex, roughness: 0.7 }),
+    stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.95 }),
+    frame: M('#1d1e22', { roughness: 0.5, metalness: 0.3 }),
+    glass: new THREE.MeshStandardMaterial({ color: lin('#a9cbd9'), roughness: 0.05, metalness: 0.15, transparent: true, opacity: 0.3, depthWrite: false }),
+    glassIn: new THREE.MeshStandardMaterial({ color: lin('#cfe3ec'), roughness: 0.05, metalness: 0.05, transparent: true, opacity: 0.22, depthWrite: false }),
+    door: new THREE.MeshStandardMaterial({ map: teakTex, roughness: 0.6 }),
+    // posadzki wg funkcji (jasne odcienie kolorów z legendy)
+    fCafe: M('#dcc8a6'), fCw: M('#cfd8e1'), fRec: M('#e3dfd8'), fCore: M('#d9d3c8'),
+    fGym: M('#3f4a45', { roughness: 0.95 }), fKids: M('#f0c1b1'),
+    asphalt: M('#4b4e54', { roughness: 1 }), grass: M('#7f9f68', { roughness: 1 }), line: M('#f2f2f2'),
+    pave: M('#cfc8bb', { roughness: 1 }),
+    hedge: M('#4f7a45', { roughness: 1 }), trunk: M('#8a7559'), leaf: M('#4f8a3f', { roughness: 0.9, side: THREE.DoubleSide }), leaf2: M('#6a9a4a', { roughness: 0.9, side: THREE.DoubleSide }),
+    furnWhite: M('#f4f2ee'), furnDark: M('#34363c'), rattan: M('#b48a5a'), counterTop: M('#2f3034', { roughness: 0.4 }),
+    cardio: M('#26282d', { roughness: 0.5, metalness: 0.4 }), steel: M('#9aa0a6', { roughness: 0.3, metalness: 0.8 }),
+    mirror: M('#cfd6da', { roughness: 0.05, metalness: 0.9 }),
+    soft1: M('#e07a5f'), soft2: M('#f2b84b'), soft3: M('#5aa7a0'), soft4: M('#8fb7e8'),
+    plant: M('#4f8a3f'), pot: M('#c8b9a3'),
+    person: [M('#5d6b7a'), M('#a46a52'), M('#7d8a68'), M('#c9a876')], skin: M('#d6b59a'),
+    car: [M('#f2f2f0', { roughness: 0.35, metalness: 0.3 }), M('#c9ccd0', { roughness: 0.35, metalness: 0.4 }), M('#4f7fb8', { roughness: 0.35, metalness: 0.3 }), M('#d8cfc0', { roughness: 0.35, metalness: 0.3 })],
+    carGlass: M('#5b6673', { roughness: 0.1, metalness: 0.4 }),
+    villaWall: M('#f3f1ec'), villaRoof: M('#3c3e44'),
+  }
+
+  // ── Pomocnicze
+  const groups = {
+    base: new THREE.Group(), ground: new THREE.Group(), upperSlab: new THREE.Group(),
+    upper: new THREE.Group(), roof: new THREE.Group(), context: new THREE.Group(),
+  }
+  Object.values(groups).forEach((g) => scene.add(g))
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1)
+
+  // box od (x0,y0,z0) do (x1,y1,z1)
+  function box(g, x0, x1, y0, y1, z0, z1, m, cast = true, receive = true) {
+    const mesh = new THREE.Mesh(boxGeo, m)
+    mesh.scale.set(Math.max(x1 - x0, 0.001), Math.max(y1 - y0, 0.001), Math.max(z1 - z0, 0.001))
+    mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+    mesh.castShadow = cast; mesh.receiveShadow = receive
+    g.add(mesh)
+    return mesh
+  }
+
+  // Ściana z otworami. axis 'x': biegnie wzdłuż x (stałe z = c0..c1), 'z': wzdłuż z (stałe x = c0..c1).
+  // holes: [{a, b, h0, h1, kind: 'glass' | 'door' | 'open' | 'teakdoor'}]
+  function wall(g, axis, from, to, c0, c1, y0, y1, holes, m) {
+    const B = (a, b, h0, h1, mm) => axis === 'x' ? box(g, a, b, h0, h1, c0, c1, mm) : box(g, c0, c1, h0, h1, a, b, mm)
+    const hs = (holes || []).slice().sort((p, q) => p.a - q.a)
+    let cur = from
+    for (const h of hs) {
+      if (h.a > cur) B(cur, h.a, y0, y1, m)
+      if (h.h0 > y0) B(h.a, h.b, y0, h.h0, m)
+      if (h.h1 < y1) B(h.a, h.b, h.h1, y1, m)
+      const mid = (c0 + c1) / 2
+      if (h.kind === 'glass' || h.kind === 'door') {
+        const pane = axis === 'x' ? box(g, h.a, h.b, h.h0, h.h1, mid - 0.015, mid + 0.015, mat.glass, false, false)
+          : box(g, mid - 0.015, mid + 0.015, h.h0, h.h1, h.a, h.b, mat.glass, false, false)
+        pane.renderOrder = 2
+        // ramy: pionowe co ≤1,5 m, pozioma góra i dół
+        const n = Math.max(1, Math.ceil((h.b - h.a) / 1.5))
+        for (let i = 0; i <= n; i++) {
+          const p = h.a + (i * (h.b - h.a)) / n
+          const w = 0.06
+          if (axis === 'x') box(g, p - w / 2, p + w / 2, h.h0, h.h1, mid - 0.04, mid + 0.04, mat.frame)
+          else box(g, mid - 0.04, mid + 0.04, h.h0, h.h1, p - w / 2, p + w / 2, mat.frame)
+        }
+        const bars = h.kind === 'door' ? [h.h1] : [h.h0, h.h1]
+        for (const yy of bars) {
+          if (axis === 'x') box(g, h.a, h.b, yy - 0.03, yy + 0.03, mid - 0.04, mid + 0.04, mat.frame)
+          else box(g, mid - 0.04, mid + 0.04, yy - 0.03, yy + 0.03, h.a, h.b, mat.frame)
+        }
+      } else if (h.kind === 'teakdoor') {
+        if (axis === 'x') box(g, h.a + 0.03, h.b - 0.03, h.h0, h.h1, mid - 0.025, mid + 0.025, mat.door)
+        else box(g, mid - 0.025, mid + 0.025, h.h0, h.h1, h.a + 0.03, h.b - 0.03, mat.door)
+      }
+      cur = Math.max(cur, h.b)
+    }
+    if (cur < to) B(cur, to, y0, y1, m)
+  }
+
+  // ── Podstawa i posadzki
+  box(groups.base, -0.1, L + 0.1, -0.16, 0, -0.1, D + 0.1, mat.slab)
+  const floorFin = (g, y, rooms) => rooms.forEach(([x0, x1, z0, z1, m]) => box(g, x0, x1, y, y + 0.02, z0, z1, m, false, true))
+  floorFin(groups.ground, 0, [
+    [0.2, 8.2, 0.2, 7.3, mat.fCafe], [8.35, 12.55, 4.65, 7.3, mat.fRec], [10.85, 12.55, 0.2, 4.5, mat.fCore], [12.7, 18.5, 0.2, 7.3, mat.fCw],
+  ])
+
+  // ── PARTER: ściany zewnętrzne
+  const G = groups.ground
+  // front (z = 7.3..7.5): kawiarnia, hol z wejściem, coworking
+  wall(G, 'x', 0, L, D - WALL, D, 0, GF_TOP, [
+    { a: 0.5, b: 2.45, h0: 0.0, h1: 2.85, kind: 'glass' },
+    { a: 2.45, b: 4.05, h0: 0.0, h1: 2.6, kind: 'door' },
+    { a: 4.05, b: 7.95, h0: 0.0, h1: 2.85, kind: 'glass' },
+    { a: 9.55, b: 11.45, h0: 0.0, h1: 2.6, kind: 'door' },
+    { a: 11.45, b: 12.35, h0: 0.0, h1: 2.85, kind: 'glass' },
+    { a: 13.0, b: 18.3, h0: 0.45, h1: 2.85, kind: 'glass' },
+  ], mat.render)
+  // tekowa okładzina obok wejścia głównego
+  box(G, 8.35, 9.5, 0, 2.85, D, D + 0.04, mat.teak)
+  // zachód (x = 0..0.2): przeszklenia i drzwi do kawiarni
+  wall(G, 'z', 0, D, 0, WALL, 0, GF_TOP, [
+    { a: 0.8, b: 4.3, h0: 0.45, h1: 2.85, kind: 'glass' },
+    { a: 4.5, b: 5.8, h0: 0.0, h1: 2.6, kind: 'door' },
+    { a: 5.9, b: 7.0, h0: 0.45, h1: 2.85, kind: 'glass' },
+  ], mat.render)
+  // tył (od strony willi) i wschód: pełne
+  wall(G, 'x', 0, L, 0, WALL, 0, GF_TOP, [], mat.render)
+  wall(G, 'z', 0, D, L - WALL, L, 0, GF_TOP, [], mat.render)
+  // kamienny akcent na ścianie wschodniej od frontu
+  box(G, L, L + 0.05, 0, 2.85, 3.2, 7.3, mat.stone)
+
+  // ── PARTER: ściany wewnętrzne
+  wall(G, 'z', 0.2, 7.3, 8.2, 8.35, 0, GF_TOP, [{ a: 5.2, b: 6.5, h0: 0, h1: 2.4, kind: 'open' }], mat.renderIn)
+  wall(G, 'z', 0.2, 4.65, 12.55, 12.7, 0, GF_TOP, [{ a: 0.7, b: 1.6, h0: 0, h1: 2.1, kind: 'teakdoor' }], mat.renderIn)
+  // szklana ściana akustyczna hol / coworking
+  wall(G, 'z', 4.65, 7.3, 12.55, 12.7, 0, GF_TOP, [{ a: 4.65, b: 7.3, h0: 0, h1: GF_TOP, kind: 'glass' }], mat.renderIn)
+  wall(G, 'z', 0.2, 4.5, 10.75, 10.85, 0, GF_TOP, [], mat.renderIn)
+  wall(G, 'x', 10.85, 12.55, 2.35, 2.45, 0, GF_TOP, [], mat.renderIn)
+  wall(G, 'x', 10.75, 12.55, 4.5, 4.65, 0, GF_TOP, [{ a: 11.2, b: 12.1, h0: 0, h1: 2.1, kind: 'teakdoor' }], mat.renderIn)
+
+  // ── Schody dwubiegowe (bieg A w tył, spocznik, bieg B do przodu na piętro)
+  const RISE = SLAB_TOP / 20, TREAD = 0.33
+  for (let i = 0; i < 10; i++) {
+    const z1 = 4.35 - i * TREAD
+    box(G, 8.45, 9.5, 0, (i + 1) * RISE, z1 - TREAD, z1, mat.slab)
+  }
+  const zLand = 4.35 - 9 * TREAD - TREAD
+  box(G, 8.45, 10.65, 0, 10 * RISE, 0.2, zLand, mat.slab)
+  for (let i = 0; i < 10; i++) {
+    const z0 = zLand + i * TREAD
+    box(G, 9.6, 10.65, 0, (i + 11) * RISE, z0, z0 + TREAD, mat.slab)
+  }
+
+  // ── PARTER: wyposażenie
+  // kawiarnia: lada zaplecza, bar, stoliki
+  box(G, 0.9, 7.5, 0, 0.92, 0.2, 0.85, mat.furnWhite)
+  box(G, 0.9, 7.5, 0.92, 0.96, 0.2, 0.88, mat.counterTop)
+  box(G, 1.6, 6.8, 0, 1.08, 1.6, 2.2, mat.teak)
+  box(G, 1.55, 6.85, 1.08, 1.13, 1.55, 2.3, mat.counterTop)
+  box(G, 2.2, 2.75, 0.96, 1.4, 0.3, 0.75, mat.steel) // ekspres
+  const cyl = (g, x, z, r, y0, y1, m, seg = 20) => {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, seg), m)
+    mesh.position.set(x, (y0 + y1) / 2, z); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh); return mesh
+  }
+  for (const x of [2.2, 3.3, 4.4, 5.5]) { cyl(G, x, 2.65, 0.19, 0, 0.75, mat.furnDark); cyl(G, x, 2.65, 0.21, 0.72, 0.78, mat.rattan) }
+  const table = (g, x, z, y0 = 0) => {
+    cyl(g, x, z, 0.06, y0, y0 + 0.72, mat.furnDark, 8)
+    cyl(g, x, z, 0.42, y0 + 0.72, y0 + 0.76, mat.furnWhite, 28)
+    for (const a of [0, 2.1, 4.2]) {
+      const cx = x + Math.cos(a) * 0.68, cz = z + Math.sin(a) * 0.68
+      box(g, cx - 0.21, cx + 0.21, y0, y0 + 0.45, cz - 0.21, cz + 0.21, mat.rattan)
+      box(g, cx - 0.21, cx + 0.21, y0 + 0.45, y0 + 0.85, cz - 0.21 + (Math.sin(a) > 0 ? 0.36 : 0), cz - 0.15 + (Math.sin(a) > 0 ? 0.36 : 0), mat.rattan)
+    }
+  }
+  for (const [x, z] of [[1.4, 3.6], [3.2, 3.6], [5.0, 3.6], [6.8, 3.6], [1.4, 6.3], [5.4, 6.3], [7.1, 6.3]]) table(G, x, z)
+  // hol: lada recepcji
+  box(G, 10.4, 12.3, 0, 1.05, 4.95, 5.5, mat.teak)
+  box(G, 10.35, 12.35, 1.05, 1.1, 4.9, 5.55, mat.counterTop)
+  // coworking: biurka, krzesła, monitory, budka do rozmów
+  for (const [x, z] of [[13.3, 1.0], [15.4, 1.0], [13.3, 2.6], [15.4, 2.6], [13.3, 5.6], [15.4, 5.6]]) {
+    box(G, x, x + 1.6, 0.72, 0.76, z, z + 0.75, mat.furnWhite)
+    box(G, x + 0.05, x + 0.1, 0, 0.72, z + 0.05, z + 0.7, mat.furnDark)
+    box(G, x + 1.5, x + 1.55, 0, 0.72, z + 0.05, z + 0.7, mat.furnDark)
+    box(G, x + 0.55, x + 1.05, 0.76, 1.1, z + 0.08, z + 0.12, mat.furnDark)
+    box(G, x + 0.55, x + 1.05, 0, 0.5, z + 0.95, z + 1.4, mat.furnDark)
+  }
+  box(G, 17.1, 18.3, 0, 2.2, 0.4, 1.6, mat.glassIn).renderOrder = 2
+  box(G, 17.08, 18.32, 2.2, 2.28, 0.38, 1.62, mat.frame)
+  const plant = (g, x, z, y0 = 0, s = 1) => { cyl(g, x, z, 0.2 * s, y0, y0 + 0.45 * s, mat.pot); const b = new THREE.Mesh(new THREE.SphereGeometry(0.38 * s, 14, 10), mat.plant); b.position.set(x, y0 + 0.85 * s, z); b.castShadow = true; g.add(b) }
+  plant(G, 12.9, 6.9); plant(G, 0.6, 0.9 + 0.2); plant(G, 18.1, 4.3)
+
+  // ── STROP NAD PARTEREM (z otworem na schody) i pas stropu na elewacji
+  const S = groups.upperSlab
+  box(S, 0, 8.35, GF_TOP, SLAB_TOP, 0, D, mat.slab)
+  box(S, 10.75, L, GF_TOP, SLAB_TOP, 0, D, mat.slab)
+  box(S, 8.35, 10.75, GF_TOP, SLAB_TOP, 0, 0.2, mat.slab)
+  box(S, 8.35, 10.75, GF_TOP, SLAB_TOP, 4.5, D, mat.slab)
+  box(S, -0.15, L + 0.15, GF_TOP, SLAB_TOP + 0.02, D, D + 0.15, mat.band)
+  box(S, -0.15, 0, GF_TOP, SLAB_TOP + 0.02, -0.05, D, mat.band)
+  box(S, L, L + 0.15, GF_TOP, SLAB_TOP + 0.02, -0.05, D, mat.band)
+  floorFin(S, SLAB_TOP, [
+    [0.2, 8.2, 0.2, 7.3, mat.fGym], [8.35, 12.55, 4.65, 7.3, mat.fRec], [10.85, 12.55, 0.2, 4.5, mat.fCore], [12.7, 18.5, 0.2, 7.3, mat.fKids],
+  ])
+
+  // ── PIĘTRO: ściany zewnętrzne
+  const U = groups.upper
+  const y0u = SLAB_TOP
+  wall(U, 'x', 0, L, D - WALL, D, y0u, UF_TOP, [
+    { a: 0.5, b: 7.95, h0: y0u + 0.15, h1: y0u + 2.75, kind: 'glass' },
+    { a: 8.6, b: 12.3, h0: y0u + 0.15, h1: y0u + 2.75, kind: 'glass' },
+    { a: 13.0, b: 18.2, h0: y0u + 0.55, h1: y0u + 2.75, kind: 'glass' },
+  ], mat.render)
+  wall(U, 'z', 0, D, 0, WALL, y0u, UF_TOP, [{ a: 0.8, b: 7.0, h0: y0u + 0.15, h1: y0u + 2.75, kind: 'glass' }], mat.render)
+  // tył: tylko okna wysokie (pas 1,0 m pod stropem) z żaluzjami z teku na zewnątrz
+  const highWin = [{ a: 0.6, b: 7.8, h0: y0u + 1.85, h1: y0u + 2.8, kind: 'glass' }, { a: 13.1, b: 18.2, h0: y0u + 1.85, h1: y0u + 2.8, kind: 'glass' }]
+  wall(U, 'x', 0, L, 0, WALL, y0u, UF_TOP, highWin, mat.render)
+  for (const w of highWin) for (let x = w.a + 0.06; x < w.b; x += 0.16) box(U, x, x + 0.05, w.h0 - 0.05, w.h1 + 0.05, -0.16, -0.04, mat.teak, true, false)
+  wall(U, 'z', 0, D, L - WALL, L, y0u, UF_TOP, [], mat.render)
+
+  // ── PIĘTRO: ściany wewnętrzne
+  wall(U, 'z', 0.2, 7.3, 8.2, 8.35, y0u, UF_TOP, [{ a: 5.2, b: 6.5, h0: y0u, h1: y0u + 2.4, kind: 'open' }], mat.renderIn)
+  wall(U, 'z', 0.2, 7.3, 12.55, 12.7, y0u, UF_TOP, [
+    { a: 0.7, b: 1.6, h0: y0u, h1: y0u + 2.1, kind: 'teakdoor' }, { a: 5.2, b: 6.5, h0: y0u, h1: y0u + 2.4, kind: 'door' },
+  ], mat.renderIn)
+  wall(U, 'z', 0.2, 4.5, 10.75, 10.85, y0u, UF_TOP, [], mat.renderIn)
+  wall(U, 'x', 10.85, 12.55, 2.35, 2.45, y0u, UF_TOP, [], mat.renderIn)
+  wall(U, 'x', 10.75, 12.55, 4.5, 4.65, y0u, UF_TOP, [{ a: 11.2, b: 12.1, h0: y0u, h1: y0u + 2.1, kind: 'teakdoor' }], mat.renderIn)
+  wall(U, 'x', 8.35, 10.75, 0.2, 0.35, y0u, UF_TOP, [], mat.renderIn)
+  // balustrada szklana nad biegiem A
+  box(U, 8.35, 9.55, y0u, y0u + 1.0, 4.5, 4.54, mat.glassIn).renderOrder = 2
+  box(U, 8.35, 9.55, y0u + 0.98, y0u + 1.02, 4.48, 4.56, mat.frame)
+
+  // ── PIĘTRO: wyposażenie
+  // siłownia: bieżnie i rowerki, strefa wolnych ciężarów, lustro
+  for (const x of [0.6, 1.9, 3.2]) {
+    box(U, x, x + 0.85, y0u, y0u + 0.25, 0.8, 2.6, mat.cardio)
+    box(U, x + 0.05, x + 0.8, y0u + 0.25, y0u + 1.3, 0.8, 0.95, mat.cardio)
+  }
+  box(U, 4.6, 7.8, y0u, y0u + 0.04, 0.6, 2.4, mat.furnDark)
+  for (const x of [4.8, 7.4]) box(U, x, x + 0.08, y0u, y0u + 2.2, 0.8, 0.88, mat.steel)
+  box(U, 4.8, 7.48, y0u + 1.6, y0u + 1.65, 0.8, 0.88, mat.steel)
+  box(U, 5.6, 6.6, y0u, y0u + 0.45, 1.6, 1.95, mat.cardio)
+  box(U, 0.6, 7.8, y0u + 0.2, y0u + 1.75, 0.2, 0.23, mat.mirror)
+  box(U, 0.7, 2.6, y0u, y0u + 0.9, 6.6, 7.1, mat.cardio) // stojak z hantlami
+  for (let i = 0; i < 6; i++) cyl(U, 0.85 + i * 0.32, 6.85, 0.07, y0u + 0.9, y0u + 1.05, mat.steel, 10)
+  // hol: szafki
+  for (let i = 0; i < 6; i++) box(U, 8.6 + i * 0.45, 8.6 + i * 0.45 + 0.42, y0u, y0u + 1.8, 5.0, 5.45, mat.teak)
+  // Kids Club: strefa miękka, kostki, stoliki, dywan
+  box(U, 13.2, 15.6, y0u, y0u + 0.45, 0.7, 2.5, mat.soft1)
+  box(U, 13.4, 14.2, y0u + 0.45, y0u + 1.05, 0.9, 1.7, mat.soft2)
+  box(U, 14.6, 15.4, y0u + 0.45, y0u + 0.85, 1.6, 2.3, mat.soft3)
+  box(U, 16.3, 18.2, y0u, y0u + 1.2, 0.6, 1.4, mat.soft4)
+  box(U, 16.6, 17.9, y0u + 1.2, y0u + 1.6, 0.6, 1.4, mat.soft2)
+  cyl(U, 15.6, 4.6, 1.35, y0u + 0.02, y0u + 0.035, mat.soft3, 40)
+  for (const [x, z] of [[14.6, 5.4], [16.9, 4.4]]) {
+    cyl(U, x, z, 0.4, y0u + 0.48, y0u + 0.52, mat.furnWhite, 24); cyl(U, x, z, 0.05, y0u, y0u + 0.48, mat.furnDark, 8)
+    for (const a of [0, 2.1, 4.2]) { const cx = x + Math.cos(a) * 0.6, cz = z + Math.sin(a) * 0.6; box(U, cx - 0.15, cx + 0.15, y0u, y0u + 0.3, cz - 0.15, cz + 0.15, [mat.soft2, mat.soft4, mat.soft1][Math.round(a) % 3]) }
+  }
+  plant(U, 12.95, 7.0, y0u, 0.9); plant(U, 7.9, 6.9, y0u, 0.9)
+
+  // ── DACH: płyta z okapem (spód z teku), attyka
+  const R = groups.roof
+  const roofMesh = new THREE.Mesh(boxGeo, [mat.roof, mat.roof, mat.roof, mat.teak, mat.roof, mat.roof])
+  const rx0 = -0.6, rx1 = L + 0.35, rz0 = -0.35, rz1 = D + 1.0
+  roofMesh.scale.set(rx1 - rx0, ROOF_TOP - UF_TOP, rz1 - rz0)
+  roofMesh.position.set((rx0 + rx1) / 2, (UF_TOP + ROOF_TOP) / 2, (rz0 + rz1) / 2)
+  roofMesh.castShadow = true; roofMesh.receiveShadow = true
+  R.add(roofMesh)
+  box(R, rx0, rx1, ROOF_TOP, PARAPET, rz1 - 0.15, rz1, mat.render)
+  box(R, rx0, rx1, ROOF_TOP, PARAPET, rz0, rz0 + 0.15, mat.render)
+  box(R, rx0, rx0 + 0.15, ROOF_TOP, PARAPET, rz0, rz1, mat.render)
+  box(R, rx1 - 0.15, rx1, ROOF_TOP, PARAPET, rz0, rz1, mat.render)
+  box(R, rx0 - 0.02, rx1 + 0.02, UF_TOP - 0.02, PARAPET, rz1 - 0.02, rz1 + 0.02, mat.band)
+  box(R, 14.0, 16.2, ROOF_TOP, ROOF_TOP + 0.9, 1.0, 2.2, mat.steel) // agregaty klimatyzacji
+
+  // ── OTOCZENIE (uproszczone)
+  const C = groups.context
+  box(C, -40, 60, -0.2, -0.16, -40, 50, mat.grass, false, true)
+  box(C, -9, 30, -0.17, -0.15, D + 0.1, 24, mat.asphalt, false, true)     // plac i droga przed budynkiem
+  box(C, -9, -0.6, -0.17, -0.15, -6, D + 0.1, mat.asphalt, false, true)  // wjazd od zachodu
+  box(C, -0.3, L + 0.4, -0.155, -0.12, D + 0.1, D + 2.1, mat.pave, false, true) // chodnik pod okapem
+  for (let i = 0; i < 9; i++) {
+    const x = -1.2 + i * 2.6
+    box(C, x - 0.05, x + 0.05, -0.15, -0.14, 12.2, 17.2, mat.line, false, false)
+    const cx = x + 1.3, m = mat.car[i % 4]
+    if (i === 3 || i === 6) continue
+    box(C, cx - 0.88, cx + 0.88, 0.2, 0.8, 12.5, 17.0, m)
+    box(C, cx - 0.72, cx + 0.72, 0.8, 1.28, 13.6, 16.0, mat.carGlass)
+    box(C, cx - 0.74, cx + 0.74, 1.28, 1.34, 13.7, 15.9, m)
+    for (const [wx, wz] of [[-0.86, 13.4], [0.86, 13.4], [-0.86, 16.1], [0.86, 16.1]]) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 16), mat.furnDark)
+      w.rotation.z = Math.PI / 2; w.position.set(cx + wx, 0.18, wz); C.add(w)
+    }
+  }
+  // granica działek willi z tyłu i od wschodu: mur z żywopłotem
+  box(C, -1.2, L + 1.6, -0.15, 1.9, -1.0, -0.8, mat.villaWall)
+  box(C, -1.2, L + 1.6, 1.9, 2.4, -1.05, -0.75, mat.hedge)
+  box(C, L + 1.4, L + 1.6, -0.15, 1.9, -1.0, D + 0.1, mat.villaWall)
+  box(C, L + 1.35, L + 1.65, 1.9, 2.4, -1.0, D + 0.1, mat.hedge)
+  // sąsiednie wille (bryły poglądowe)
+  const villa = (x0, x1, z0, z1) => {
+    box(C, x0, x1, -0.15, 3.1, z0, z1, mat.villaWall)
+    const r = new THREE.Mesh(boxGeo, [mat.villaRoof, mat.villaRoof, mat.villaRoof, mat.teak, mat.villaRoof, mat.villaRoof])
+    r.scale.set(x1 - x0 + 1.2, 0.3, z1 - z0 + 1.2); r.position.set((x0 + x1) / 2, 3.25, (z0 + z1) / 2); r.castShadow = true; C.add(r)
+  }
+  villa(0.5, 11.4, -9.5, -4.0); villa(12.6, 20.5, -10.2, -4.4); villa(L + 3.5, L + 10.5, -1.0, 6.5)
+  box(C, 3.0, 8.0, -0.15, -0.05, -3.6, -1.6, M('#4aa9c4', { roughness: 0.2 }))
+  // palmy
+  const leafGeo = new THREE.PlaneGeometry(0.32, 2.4, 1, 4)
+  {
+    const pos = leafGeo.attributes.position
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i), t = (y + 1.2) / 2.4
+      pos.setX(i, pos.getX(i) * Math.sin(Math.PI * Math.min(1, t * 1.1 + 0.08)))
+      pos.setZ(i, -0.35 * t * t)
+    }
+    leafGeo.computeVertexNormals()
+  }
+  const palm = (x, z, h) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, h, 10), mat.trunk)
+    t.position.set(x, h / 2 - 0.15, z); t.castShadow = true; C.add(t)
+    for (let i = 0; i < 12; i++) {
+      const leaf = new THREE.Mesh(leafGeo, i % 2 ? mat.leaf : mat.leaf2)
+      leaf.position.set(x, h - 0.1, z)
+      leaf.rotation.order = 'YXZ'; leaf.rotation.y = (i / 12) * Math.PI * 2 + h; leaf.rotation.x = -1.3 - (i % 3) * 0.12
+      leaf.translateY(1.1)
+      leaf.castShadow = true; C.add(leaf)
+    }
+  }
+  palm(-2.3, 2.0, 8.5); palm(-3.4, 6.2, 7.2); palm(L + 0.9, D + 1.6, 7.8); palm(-1.6, -2.6, 9)
+  // ludzie dla skali (ok. 1,75 m)
+  const person = (x, z, i, y0 = 0) => {
+    cyl(C, x, z, 0.21, y0 - 0.15, y0 + 1.3, mat.person[i % 4], 12)
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), mat.skin); h.position.set(x, y0 + 1.5, z); h.castShadow = true; C.add(h)
+  }
+  person(10.2, 8.6, 0); person(11.0, 9.1, 1); person(5.2, 8.9, 2); person(-1.8, 7.8, 3)
+  // stoliki kawiarni na zewnątrz, od zachodu
+  table(C, -1.6, 4.6); table(C, -1.6, 2.6)
+
+  // ── Światło
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8f7a, 0.55)
+  scene.add(hemi)
+  const sun = new THREE.DirectionalLight(0xfff3e0, 1.6)
+  sun.position.set(-18, 28, 26)
+  sun.target.position.set(L / 2, 0, D / 2)
+  sun.castShadow = true
+  sun.shadow.mapSize.set(2048, 2048)
+  Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 22, bottom: -22, near: 1, far: 90 })
+  sun.shadow.bias = -0.0004
+  sun.shadow.normalBias = 0.03
+  scene.add(sun, sun.target)
+  const warm = []
+  for (const [x, y, z] of [[4.2, 2.6, 4], [10.5, 2.6, 6], [15.6, 2.6, 4], [4.2, 6.0, 4], [15.6, 6.0, 4]]) {
+    const p = new THREE.PointLight(0xffc98a, 0, 10, 2); p.position.set(x, y, z); scene.add(p); warm.push(p)
+  }
+
+  function applyTheme() {
+    const cs = getComputedStyle(document.documentElement)
+    const sceneCol = cs.getPropertyValue('--scene').trim() || '#dfe6ea'
+    const fogCol = cs.getPropertyValue('--fog').trim() || sceneCol
+    const root = document.documentElement
+    const dark = root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+    scene.background = lin(sceneCol)
+    scene.fog = new THREE.Fog(lin(fogCol), 70, 170)
+    hemi.intensity = dark ? 0.32 : 0.55
+    sun.intensity = dark ? 0.45 : 1.6
+    sun.color.set(dark ? 0xaab8ff : 0xfff3e0)
+    mat.glass.emissive = lin(dark ? '#ffcf8f' : '#000000')
+    mat.glass.emissiveIntensity = dark ? 0.55 : 0
+    mat.glass.opacity = dark ? 0.55 : 0.3
+    warm.forEach((p) => { p.intensity = dark ? 1.6 : 0 })
+    renderer.toneMappingExposure = dark ? 1.2 : 1.05
+  }
+  applyTheme()
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme)
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
+  // ── Opisy pomieszczeń (HTML nad modelem)
+  const COL = { cafe: '--c-cafe', cw: '--c-cw', rec: '--c-rec', kids: '--c-kids', gym: '--c-gym', core: '--c-core' }
+  const LABELS = [
+    // widok „Całość”: elewacje
+    { v: 'calosc', p: [4.2, 2.3, D + 0.4], c: 'cafe', t: 'Kawiarnia', s: 'parter' },
+    { v: 'calosc', p: [10.5, 2.0, D + 0.4], c: 'rec', t: 'Wejście główne', s: 'hol z recepcją' },
+    { v: 'calosc', p: [15.6, 2.3, D + 0.4], c: 'cw', t: 'Coworking', s: 'parter' },
+    { v: 'calosc', p: [4.2, 5.9, D + 0.4], c: 'gym', t: 'Siłownia', s: 'piętro' },
+    { v: 'calosc', p: [15.6, 5.9, D + 0.4], c: 'kids', t: 'Kids Club', s: 'piętro' },
+    { v: 'calosc', p: [14.0, 1.7, 14.8], c: 'core', t: 'Parking przy drodze', s: 'bez zmian', small: true },
+    // widok „Parter”
+    { v: 'parter', p: [4.2, 1.6, 4.9], c: 'cafe', t: 'Kawiarnia z barem', s: '57 m² · ok. 24–26 miejsc' },
+    { v: 'parter', p: [10.5, 1.7, 6.2], c: 'rec', t: 'Hol z recepcją', s: '11 m² · wejście główne' },
+    { v: 'parter', p: [9.55, 2.2, 2.3], c: 'core', t: 'Schody', s: '10 m²', small: true },
+    { v: 'parter', p: [11.7, 2.1, 3.5], c: 'core', t: 'WC z holu', s: 'dla niepełnosprawnych', small: true },
+    { v: 'parter', p: [11.7, 2.1, 1.3], c: 'core', t: 'WC coworkingu', s: 'wejście z coworkingu', small: true },
+    { v: 'parter', p: [15.6, 1.6, 4.3], c: 'cw', t: 'Coworking', s: '41 m² · ok. 8 stanowisk' },
+    // widok „Piętro”
+    { v: 'pietro', p: [4.2, y0u + 2.0, 4.6], c: 'gym', t: 'Siłownia', s: '57 m² · podłoga gumowa' },
+    { v: 'pietro', p: [10.5, y0u + 2.0, 6.3], c: 'rec', t: 'Hol z szafkami', s: '11 m²' },
+    { v: 'pietro', p: [11.7, y0u + 2.1, 3.5], c: 'core', t: 'Przebieralnia', s: 'z prysznicem', small: true },
+    { v: 'pietro', p: [11.7, y0u + 2.1, 1.3], c: 'core', t: 'WC Kids Clubu', s: 'wejście z Kids Clubu', small: true },
+    { v: 'pietro', p: [15.6, y0u + 2.0, 4.8], c: 'kids', t: 'Kids Club', s: '41 m² · miękka podłoga' },
+  ]
+  for (const l of LABELS) {
+    const el = document.createElement('div')
+    el.className = 'label' + (l.small ? ' small' : '')
+    el.innerHTML = `<i style="background:var(${COL[l.c]})"></i><div><b></b><span></span></div>`
+    el.querySelector('b').textContent = l.t
+    el.querySelector('span').textContent = l.s
+    labelLayer.appendChild(el)
+    l.el = el; l.vec = new THREE.Vector3(...l.p)
+  }
+
+  // ── Widoki
+  const VIEWS = {
+    calosc: { pos: [-13.5, 14.5, 33], target: [L / 2, 2.4, D / 2 + 1.5], show: { upperSlab: 1, upper: 1, roof: 1 } },
+    pietro: { pos: [2.5, 22, 21], target: [L / 2, SLAB_TOP, D / 2 + 0.5], show: { upperSlab: 1, upper: 1, roof: 0 } },
+    parter: { pos: [2.5, 19, 20], target: [L / 2, 0, D / 2 + 0.5], show: { upperSlab: 0, upper: 0, roof: 0 } },
+  }
+  let view = 'calosc', labelsOn = true
+  const narrow = matchMedia('(max-width: 760px)')
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let tween = null
+
+  function framed(v) {
+    // na wąskim ekranie kamera odsuwa się, żeby cały budynek zmieścił się w kadrze
+    const a = camera.aspect
+    const k = a < 1 ? Math.min(1.9, 1 / a * 0.95) : 1
+    const t = new THREE.Vector3(...v.target)
+    const p = new THREE.Vector3(...v.pos).sub(t).multiplyScalar(k).add(t)
+    if (!narrow.matches) { t.x += 2.2; p.x += 2.2 }
+    return { p, t }
+  }
+  function setView(name, animate) {
+    if (!VIEWS[name]) name = 'calosc'
+    view = name
+    const v = VIEWS[name]
+    for (const k of ['upperSlab', 'upper', 'roof']) groups[k].visible = !!v.show[k]
+    document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name)))
+    const { p, t } = framed(v)
+    if (!animate || reduceMotion) {
+      camera.position.copy(p); controls.target.copy(t); controls.update(); tween = null
+    } else {
+      tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: p, t1: t, start: performance.now(), dur: 900 }
+    }
+  }
+  const fromHash = () => (location.hash || '').replace('#', '')
+  window.addEventListener('hashchange', () => setView(fromHash(), true))
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+    const name = b.dataset.view
+    if (fromHash() === name) setView(name, true)
+    else location.hash = name
+  }))
+  const tl = document.getElementById('toggleLabels')
+  tl.addEventListener('click', () => { labelsOn = !labelsOn; tl.setAttribute('aria-pressed', String(labelsOn)) })
+  const ta = document.getElementById('toggleAreas'), areas = document.getElementById('areas')
+  function syncAreas() { areas.hidden = narrow.matches && ta.getAttribute('aria-pressed') !== 'true' }
+  ta.addEventListener('click', () => { ta.setAttribute('aria-pressed', String(ta.getAttribute('aria-pressed') !== 'true')); syncAreas() })
+  narrow.addEventListener?.('change', syncAreas)
+  syncAreas()
+  let hintShown = true
+  renderer.domElement.addEventListener('pointerdown', () => { if (hintShown) { document.getElementById('hint').hidden = true; hintShown = false } })
+
+  // ── Rozmiar i pętla
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight
+    renderer.setSize(w, h, false)
+    camera.aspect = w / Math.max(h, 1)
+    camera.updateProjectionMatrix()
+  }
+  window.addEventListener('resize', resize)
+  resize()
+  setView(fromHash(), false)
+
+  const tmp = new THREE.Vector3()
+  function updateLabels() {
+    const w = stage.clientWidth, h = stage.clientHeight
+    for (const l of LABELS) {
+      const show = labelsOn && l.v === view
+      if (!show) { if (!l.el.hidden) l.el.hidden = true; continue }
+      tmp.copy(l.vec).project(camera)
+      const behind = tmp.z > 1
+      if (behind) { l.el.hidden = true; continue }
+      l.el.hidden = false
+      const x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h
+      l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%) translateY(-8px)`
+    }
+  }
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+  function frame(now) {
+    if (tween) {
+      const k = Math.min(1, (now - tween.start) / tween.dur), e = ease(k)
+      camera.position.lerpVectors(tween.p0, tween.p1, e)
+      controls.target.lerpVectors(tween.t0, tween.t1, e)
+      if (k >= 1) tween = null
+    }
+    controls.update()
+    renderer.render(scene, camera)
+    updateLabels()
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+})()
+</script>
