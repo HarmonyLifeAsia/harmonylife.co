@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /partners i /privacy mają noindex, więc nie trafiają do sitemapy.
   const staticPaths = ['', '/guide', '/about', '/contact']
   const projectPaths = visibleProjects.map((p) => `/projects/${p.slug}`)
-  const allPaths = [...staticPaths, ...projectPaths, '/projects/harmony-life-oasis/model']
+  const allPaths = [...staticPaths, ...projectPaths, '/projects/harmony-life-oasis/model', '/projects/harmony-life-oasis/spacer']
 
   const localized = locales.flatMap((lang) =>
     allPaths.map((path) => ({
