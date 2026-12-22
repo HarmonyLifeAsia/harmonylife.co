@@ -32,3 +32,7 @@ Skutki braku płatności rat po oddaniu willi, wcześniejsza spłata, moment rej
 3. Jedno i drugie: strona po pierwszych rozmowach z klientami.
 
 Folder: po polsku, bez obietnic zwrotu z najmu.
+
+## Zmiana 22.12.2026 (po podglądzie strony)
+- Cena na stronie "od 6,2 mln THB / $190 000": wykończenie pod klucz jest obowiązkowe i wliczone (w systemie 50/50 nie ma zakupu bez niego).
+- Promocja 5,5 mln (wille 48-51) usunięta ze strony; zastępuje ją oferta 50/50. Zastrzeżenie o promocji wyżej w tym dokumencie jest nieaktualne.

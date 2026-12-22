@@ -10,8 +10,8 @@ import WhatsAppContact from '../../../_components/WhatsAppContact'
 import GalleryLightbox from '../../../_components/GalleryLightbox'
 import MediaGallery from '../../../_components/MediaGallery'
 import OasisMedia from '../../../_components/OasisMedia'
-import OasisPromo from '../../../_components/OasisPromo'
-import { withOasisPromo } from '../../../_data/oasisPromo'
+import OasisInstallment from '../../../_components/OasisInstallment'
+import { OASIS_INSTALLMENT_COPY, type OasisInstallmentLocale } from '../../../_data/oasisInstallment'
 import { OasisTimeline, OasisLocationTimes, OasisClosing } from '../../../_components/OasisSections'
 import { OASIS_COPY, type OasisLocale } from '../../../_data/oasisContent'
 import { OASIS_MODEL_COPY, type OasisModelLocale } from '../../../_data/oasisModelContent'
@@ -174,7 +174,7 @@ export default async function ProjectPage({
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Main content */}
           <div className="lg:col-span-2 space-y-16">
-            {isOasis && <OasisPromo lang={lang} c={dict.oasisPromo} />}
+            {isOasis && project.offer && <OasisInstallment lang={lang} offerUrl={project.offer} />}
 
             <div>
               <p className="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-4">{t.aboutEyebrow}</p>
@@ -223,7 +223,6 @@ export default async function ProjectPage({
                 <OasisMedia
                   o={dict.oasis as unknown as Record<string, string>}
                   cf={dict.contactForm as unknown as Record<string, string>}
-                  promo={dict.oasisPromo}
                   lang={lang as OasisLocale}
                 />
               </>
@@ -388,8 +387,10 @@ export default async function ProjectPage({
                   {statusLabel(project.status, dict)}
                 </span>
                 {isOasis && (
-                  <p className="mt-4 border-t border-gold/15 pt-4 text-xs leading-relaxed text-ink/75">
-                    {withOasisPromo(dict.oasisPromo.sidebar, lang)}
+                  <p className="mt-4 border-t border-gold/15 pt-4 text-xs leading-relaxed">
+                    <a href="#oferta-50-50" className="font-medium text-gold hover:underline">
+                      {OASIS_INSTALLMENT_COPY[lang as OasisInstallmentLocale].sidebar}
+                    </a>
                   </p>
                 )}
 

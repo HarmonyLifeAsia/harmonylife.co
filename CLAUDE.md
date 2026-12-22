@@ -26,6 +26,7 @@ Materiały Oasis poza stroną (`presentations/assets/oasis/`, 20.12.2026 zacommi
 
 ## Co dalej (nowa sesja: czytaj to najpierw, nie pytaj o kontekst)
 
+- 22.12.2026: wdrożona oferta 50/50 (10 willi Oasis, `app/_data/oasisInstallment.ts`, baner w `CinematicTour.tsx`); promocja 5,5 mln usunięta. Wirtualny spacer 3D (commit 72528bf) jest na GitHubie, ale NIE na produkcji: wdrożenie zrobiono z kopii bez niego, więc zwykłe `vercel --prod` by go opublikowało, dopiero po zgodzie Roberta.
 - Brak otwartych zadań kodowych. Gałąź `main`, ostatnie commity lokalne; push/wdrożenie tylko po wyraźnej zgodzie Roberta („publikuj”).
 - Czeka na odbiór Roberta: karty projektów w jednej kolumnie (3.12), karta Hillyard Grove (6.12, USD do potwierdzenia), kontakt przez WhatsApp (9.12).
 - Otwarte decyzje z audytu: `docs/audyt/2026-12-02-audyt-strony.md`, sekcja „Decyzje na rano”.

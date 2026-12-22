@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
 import Link from 'next/link'
 import { useDict } from './LangProvider'
+import { OASIS_INSTALLMENT_COPY, type OasisInstallmentLocale } from '../_data/oasisInstallment'
 
 interface Props {
   lang: string
@@ -28,6 +29,7 @@ export default function CinematicTour({ lang }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const dict = useDict()
   const t = dict.cinematic
+  const offer = OASIS_INSTALLMENT_COPY[lang as OasisInstallmentLocale].banner
   const scenes = SCENE_MEDIA.map((m, i) => ({ ...m, ...t.scenes[i] }))
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
 
@@ -184,6 +186,17 @@ export default function CinematicTour({ lang }: Props) {
             <motion.div key={i} style={isMobile ? { opacity: active === i ? 1 : 0.25 } : { opacity: dotsMV[i] }} className="w-1 h-1 rounded-full bg-gold transition-opacity duration-500 md:transition-none" />
           ))}
         </div>
+
+        {/* Zapowiedź oferty 50/50 — od pierwszego ekranu, nad filmem. */}
+        <Link
+          href={`/${lang}/projects/harmony-life-oasis#oferta-50-50`}
+          className="group absolute top-28 left-4 right-4 md:left-16 md:right-auto md:max-w-sm z-30 block rounded-xl border border-onscrim-gold/50 bg-scrim/80 backdrop-blur-md p-5 shadow-float hover:border-onscrim-gold transition-colors"
+        >
+          <p className="text-onscrim-gold text-[10px] tracking-[0.3em] uppercase font-sans mb-2">{offer.tag}</p>
+          <p className="font-serif text-2xl text-onscrim leading-tight mb-2">{offer.title}</p>
+          <p className="text-onscrim/80 text-sm leading-relaxed mb-3">{offer.text}</p>
+          <span className="text-onscrim-gold text-sm font-medium tracking-wider group-hover:underline">{offer.cta} →</span>
+        </Link>
 
         <div className="absolute top-8 right-8 z-20 text-right">
           <p className="text-onscrim/25 text-[10px] tracking-[0.3em] uppercase font-sans">{t.label}</p>

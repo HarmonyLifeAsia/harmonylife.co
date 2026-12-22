@@ -282,19 +282,6 @@
     "quickContact": "Quick Contact",
     "quickContactDesc": "Leave your details — we'll get back to you about this villa."
   },
-  "oasisPromo": {
-    "eyebrow": "Promotion",
-    "title": "Four Type A villas at {price}",
-    "text": "Villas no. {villas}, each with one bedroom and a private pool, are offered at {price} instead of {regular}. The promotion runs until all four are sold.",
-    "villaLabel": "Villa no.",
-    "promoLabel": "Promotional price",
-    "regularLabel": "Regular price",
-    "note": "Villa price without the furnishing package. The villas belong to phase II of the estate. Exact area, plot and current availability of each villa are shown in the offer panel.",
-    "enquire": "Enquire about a villa",
-    "typeLink": "Type A floor plan and visualisations",
-    "sidebar": "Promotion: villas no. {villas} (Type A, 1 bedroom) at {price} instead of {regular}, until all four are sold.",
-    "typeVillas": "Applies to villas no. {villas}, until all four are sold."
-  },
   "about": {
     "heroEyebrow": "Our Story",
     "heroTitle": "Building Paradise With European Precision",
@@ -495,8 +482,8 @@
       "description": "A tropical oasis of 53 villas in Plai Laem, most with sea views, in layouts from 1 to 4 bedrooms — for investors and for island living.",
       "longDescription": "Harmony Life Oasis is an estate of 53 villas designed as a tropical oasis, on a 13,600 m² plot in the Plai Laem district. The development offers a wide range of layouts — from 1 to 4 bedrooms, with areas from 90 to 345 m² — and thanks to the slope of the land most villas have a sea view. On-site amenities include a reception, a café with a kids club and parking, making the project a good fit both for investors interested in rental and for families planning to live on Koh Samui permanently.",
       "type": "Villas",
-      "priceFrom": "฿5.5M · $169,000",
-      "promoNote": "Promotion: 4 Type A villas at ฿5.5M instead of ฿6.2M, until all four are sold.",
+      "priceFrom": "฿6.2M · $190,000",
+      "promoNote": "50/50 plan: 10 turnkey villas at ฿6.2M, the second half in instalments over 3 years.",
       "location": "Koh Samui",
       "landArea": "123–432 m²",
       "poolSize": "Private pool",

@@ -209,9 +209,9 @@ export const projects: Project[] = [
     type: 'Villas',
     bedrooms: '1–4',
     bathrooms: '1–4',
-    // Promocja (1.12.2026): cztery wille Typu A po 5,5 mln THB — szczegóły w oasisPromo.ts.
-    priceFrom: '฿5.5M · $169,000',
-    promoNote: 'Promotion: 4 Type A villas at ฿5.5M instead of ฿6.2M, until all four are sold.',
+    // Cena z wykończeniem pod klucz (decyzja Roberta 22.12.2026); oferta 50/50 w oasisInstallment.ts.
+    priceFrom: '฿6.2M · $190,000',
+    promoNote: '50/50 plan: 10 turnkey villas at ฿6.2M, the second half in instalments over 3 years.',
     units: 53,
     area: '90–345 m²',
     landArea: '123–432 m²',

@@ -85,7 +85,7 @@ const pl: OasisCopy = {
   furnishing: {
     eyebrow: 'Wyposażenie pod klucz',
     title: 'Gotowa do życia i najmu od pierwszego dnia',
-    intro: 'Kompletny pakiet wyposażenia — od kuchni po leżaki przy basenie — z montażem i home stagingiem. Willa jest gotowa na przyjęcie pierwszych gości. Pakiet jest płatny dodatkowo — nie wchodzi w cenę willi.',
+    intro: 'Kompletny pakiet wyposażenia — od kuchni po leżaki przy basenie — z montażem i home stagingiem. Willa jest gotowa na przyjęcie pierwszych gości. Pakiet jest płatny dodatkowo — nie wchodzi w cenę willi. Wyjątek: w ofercie 50/50 (10 willi) pakiet jest obowiązkowy i wliczony w cenę.',
     priceTitle: 'Dopłata za pakiet wg typu willi',
     prices: [
       { type: 'Willa 1 sypialnia (Typ A i z widokiem na morze)', value: '600 000 THB' },
@@ -129,7 +129,7 @@ const pl: OasisCopy = {
     stages: ['Etap I: wille 1–5, 9–14, 17–30 i 32', 'Etap II: wille 6–8, 15–16, 31 i 33–53'],
     note: 'Terminy planowane. Aktualny stan prac pokazujemy w galerii postępu budowy.',
   },
-  stageNote: 'Przy wyborze willi z II etapu (nr 6–8, 15–16, 31, 33–53): 30% płatne w 2026 r., kolejna transza w 2027 r.',
+  stageNote: 'Przy wyborze willi z II etapu (nr 6–8, 15–16, 31, 33–53): 30% płatne w 2026 r., kolejna transza w 2027 r. Oferta 50/50 ma własny harmonogram, opisany na górze strony.',
   lease: {
     title: 'Forma własności: leasehold',
     desc: 'Bezpieczna forma posiadania w Tajlandii: 2 lata budowy, a następnie dzierżawa na 30 lat rejestrowana w Land Department, z opcją odnowienia zgodnie z tajskim prawem. Daje pełne prawo do użytkowania willi, korzystania z niej i wynajmu.',
@@ -186,7 +186,7 @@ const en: OasisCopy = {
   furnishing: {
     eyebrow: 'Turnkey furnishing',
     title: 'Ready to live in and rent out from day one',
-    intro: 'A complete furnishing package — from the kitchen to the pool loungers — including installation and home staging. The villa is ready for its first guests. The package is charged separately — it is not included in the villa price.',
+    intro: 'A complete furnishing package — from the kitchen to the pool loungers — including installation and home staging. The villa is ready for its first guests. The package is charged separately — it is not included in the villa price. Exception: in the 50/50 offer (10 villas) the package is mandatory and included in the price.',
     priceTitle: 'Package surcharge by villa type',
     prices: [
       { type: '1-bedroom villa (Type A and sea view)', value: 'THB 600,000' },
@@ -230,7 +230,7 @@ const en: OasisCopy = {
     stages: ['Phase I: villas 1–5, 9–14, 17–30 and 32', 'Phase II: villas 6–8, 15–16, 31 and 33–53'],
     note: 'Planned dates. The current state of works is shown in the construction progress gallery.',
   },
-  stageNote: 'For phase II villas (nos. 6–8, 15–16, 31, 33–53): 30% is paid in 2026, the next instalment in 2027.',
+  stageNote: 'For phase II villas (nos. 6–8, 15–16, 31, 33–53): 30% is paid in 2026, the next instalment in 2027. The 50/50 offer has its own schedule, described at the top of the page.',
   lease: {
     title: 'Ownership: leasehold',
     desc: 'A secure form of ownership in Thailand: 2 years of construction, followed by a 30-year lease registered with the Land Department, with a renewal option under Thai law. It gives you the full right to use, enjoy and rent out the villa.',
@@ -287,7 +287,7 @@ const de: OasisCopy = {
   furnishing: {
     eyebrow: 'Schlüsselfertige Einrichtung',
     title: 'Vom ersten Tag an bewohnbar und vermietbar',
-    intro: 'Ein komplettes Einrichtungspaket — von der Küche bis zu den Poolliegen — inklusive Montage und Home Staging. Die Villa ist bereit für die ersten Gäste. Das Paket wird separat berechnet — es ist nicht im Villenpreis enthalten.',
+    intro: 'Ein komplettes Einrichtungspaket — von der Küche bis zu den Poolliegen — inklusive Montage und Home Staging. Die Villa ist bereit für die ersten Gäste. Das Paket wird separat berechnet — es ist nicht im Villenpreis enthalten. Ausnahme: Im 50/50-Angebot (10 Villen) ist das Paket verpflichtend und im Preis enthalten.',
     priceTitle: 'Aufpreis für das Paket je Villentyp',
     prices: [
       { type: 'Villa mit 1 Schlafzimmer (Typ A und Meerblick)', value: '600.000 THB' },
@@ -331,7 +331,7 @@ const de: OasisCopy = {
     stages: ['Phase I: Villen 1–5, 9–14, 17–30 und 32', 'Phase II: Villen 6–8, 15–16, 31 und 33–53'],
     note: 'Geplante Termine. Den aktuellen Baufortschritt zeigt die Galerie Baufortschritt.',
   },
-  stageNote: 'Bei Villen aus Phase II (Nr. 6–8, 15–16, 31, 33–53): 30 % zahlbar 2026, die nächste Rate 2027.',
+  stageNote: 'Bei Villen aus Phase II (Nr. 6–8, 15–16, 31, 33–53): 30 % zahlbar 2026, die nächste Rate 2027. Für das 50/50-Angebot gilt ein eigener Plan, siehe oben auf der Seite.',
   lease: {
     title: 'Eigentumsform: Leasehold',
     desc: 'Eine sichere Eigentumsform in Thailand: 2 Jahre Bauzeit, danach ein 30-jähriger Pachtvertrag, eingetragen beim Land Department, mit Verlängerungsoption nach thailändischem Recht. Er gibt Ihnen das volle Recht, die Villa zu nutzen, selbst zu bewohnen und zu vermieten.',

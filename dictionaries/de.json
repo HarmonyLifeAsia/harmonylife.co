@@ -282,19 +282,6 @@
     "quickContact": "Schnellkontakt",
     "quickContactDesc": "Hinterlassen Sie Ihre Daten — wir melden uns zu dieser Villa."
   },
-  "oasisPromo": {
-    "eyebrow": "Aktion",
-    "title": "Vier Villen Typ A für {price}",
-    "text": "Die Villen Nr. {villas}, jede mit einem Schlafzimmer und eigenem Pool, bieten wir für {price} statt {regular} an. Die Aktion gilt, bis alle vier verkauft sind.",
-    "villaLabel": "Villa Nr.",
-    "promoLabel": "Aktionspreis",
-    "regularLabel": "Regulärer Preis",
-    "note": "Villenpreis ohne Einrichtungspaket. Die Villen gehören zu Phase II der Anlage. Genaue Fläche, Grundstück und aktuelle Verfügbarkeit jeder Villa zeigt das Angebotspanel.",
-    "enquire": "Villa anfragen",
-    "typeLink": "Grundriss und Visualisierungen Typ A",
-    "sidebar": "Aktion: Villen Nr. {villas} (Typ A, 1 Schlafzimmer) für {price} statt {regular}, bis alle vier verkauft sind.",
-    "typeVillas": "Gilt für die Villen Nr. {villas}, bis alle vier verkauft sind."
-  },
   "about": {
     "heroEyebrow": "Unsere Geschichte",
     "heroTitle": "Ein Paradies mit europäischer Präzision gebaut",
@@ -495,8 +482,8 @@
       "description": "Eine tropische Oase aus 53 Villen in Plai Laem, die meisten mit Meerblick, mit 1 bis 4 Schlafzimmern — für Investoren und das Leben auf der Insel.",
       "longDescription": "Harmony Life Oasis ist eine Anlage aus 53 Villen, gestaltet als tropische Oase, auf einem 13.600 m² großen Grundstück im Viertel Plai Laem. Die Anlage bietet eine große Auswahl an Grundrissen — von 1 bis 4 Schlafzimmern, mit Flächen von 90 bis 345 m² — und dank der Hanglage haben die meisten Villen Meerblick. Vor Ort entstehen eine Rezeption, ein Café mit Kids Club und Parkplätze. Damit eignet sich das Projekt für Investoren mit Interesse an Vermietung ebenso wie für Familien, die dauerhaft auf Koh Samui leben möchten.",
       "type": "Villen",
-      "priceFrom": "฿5,5 Mio. · $169.000",
-      "promoNote": "Aktion: 4 Villen Typ A für ฿5,5 Mio. statt ฿6,2 Mio., bis alle vier verkauft sind.",
+      "priceFrom": "฿6,2 Mio. · $190.000",
+      "promoNote": "50/50-Modell: 10 schlüsselfertige Villen für ฿6,2 Mio., die zweite Hälfte in Raten über 3 Jahre.",
       "location": "Koh Samui",
       "landArea": "123–432 m²",
       "poolSize": "Privatpool",

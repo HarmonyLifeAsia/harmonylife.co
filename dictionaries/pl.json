@@ -282,19 +282,6 @@
     "quickContact": "Szybki kontakt",
     "quickContactDesc": "Zostaw swoje dane — oddzwonimy w sprawie tej willi."
   },
-  "oasisPromo": {
-    "eyebrow": "Promocja",
-    "title": "Cztery wille Typu A za {price}",
-    "text": "Wille nr {villas}, każda z jedną sypialnią i prywatnym basenem, sprzedajemy w cenie {price} zamiast {regular}. Promocja obowiązuje do wyczerpania puli tych czterech willi.",
-    "villaLabel": "Willa nr",
-    "promoLabel": "Cena promocyjna",
-    "regularLabel": "Cena regularna",
-    "note": "Cena willi bez pakietu wyposażenia. Wille należą do II etapu osiedla. Metraż, działkę i aktualną dostępność konkretnej willi podaje panel ofertowy.",
-    "enquire": "Zapytaj o willę",
-    "typeLink": "Rzut i wizualizacje Typu A",
-    "sidebar": "Promocja: wille nr {villas} (Typ A, 1 sypialnia) za {price} zamiast {regular}. Do wyczerpania puli.",
-    "typeVillas": "Dotyczy willi nr {villas}. Do wyczerpania puli."
-  },
   "about": {
     "heroEyebrow": "Nasza historia",
     "heroTitle": "Budujemy raj z europejską precyzją",
@@ -495,8 +482,8 @@
       "description": "Tropikalna oaza 53 willi w Plai Laem, w większości z widokiem na morze, w układach od 1 do 4 sypialni — dla inwestorów i do życia na wyspie.",
       "longDescription": "Harmony Life Oasis to osiedle 53 willi zaprojektowane jako tropikalna oaza, na działce 13 600 m² w dzielnicy Plai Laem. Inwestycja zapewnia szeroki wybór układów — od 1 do 4 sypialni, o powierzchni od 90 do 345 m² — a dzięki ukształtowaniu terenu większość willi ma widok na morze. Na terenie osiedla powstają recepcja, kawiarnia z klubem dla dzieci i parking, co czyni projekt dobrym wyborem zarówno dla inwestorów zainteresowanych najmem, jak i dla rodzin planujących zamieszkać na Koh Samui na stałe.",
       "type": "Wille",
-      "priceFrom": "฿5,5 mln · $169 000",
-      "promoNote": "Promocja: 4 wille Typu A po ฿5,5 mln zamiast ฿6,2 mln. Do wyczerpania puli.",
+      "priceFrom": "฿6,2 mln · $190 000",
+      "promoNote": "System 50/50: 10 willi pod klucz za ฿6,2 mln, druga połowa w ratach przez 3 lata.",
       "location": "Koh Samui",
       "landArea": "123–432 m²",
       "poolSize": "Prywatny basen",
