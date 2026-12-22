@@ -1,6 +1,6 @@
 # Oasis, etap II: oferta 50/50 na wille 1-sypialniane (założenia)
 
-Data: 22.12.2026. Status: **do akceptacji Roberta**.
+Data: 22.12.2026. Status: **zaakceptowane 22.12.2026**. Folder: `presentations/assets/oasis/folder-1syp-typ-a-50-50.pdf`.
 
 ## Cel
 Sprzedaż 10 willi 1-sypialnianych (Typ A, II etap) z połową ceny rozłożoną na 3 lata po uruchomieniu obiektu.
