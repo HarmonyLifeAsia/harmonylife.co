@@ -190,12 +190,15 @@ export default function CinematicTour({ lang }: Props) {
         {/* Zapowiedź oferty 50/50 — od pierwszego ekranu, nad filmem. */}
         <Link
           href={`/${lang}/projects/harmony-life-oasis#oferta-50-50`}
-          className="group absolute top-28 left-4 right-4 md:left-16 md:right-auto md:max-w-sm z-30 block rounded-xl border border-onscrim-gold/50 bg-scrim/80 backdrop-blur-md p-5 shadow-float hover:border-onscrim-gold transition-colors"
+          className="group absolute top-24 md:top-28 left-4 right-4 md:left-16 md:right-auto md:max-w-lg z-30 block rounded-2xl border-2 border-onscrim-gold bg-scrim/85 backdrop-blur-md p-5 md:p-8 shadow-float"
         >
-          <p className="text-onscrim-gold text-[10px] tracking-[0.3em] uppercase font-sans mb-2">{offer.tag}</p>
-          <p className="font-serif text-2xl text-onscrim leading-tight mb-2">{offer.title}</p>
-          <p className="text-onscrim/80 text-sm leading-relaxed mb-3">{offer.text}</p>
-          <span className="text-onscrim-gold text-sm font-medium tracking-wider group-hover:underline">{offer.cta} →</span>
+          <div className="flex items-baseline justify-between gap-4 mb-3">
+            <p className="text-onscrim-gold text-[11px] tracking-[0.3em] uppercase font-sans">{offer.tag}</p>
+            <p className="font-serif text-5xl md:text-7xl text-onscrim-gold leading-none">50/50</p>
+          </div>
+          <p className="font-serif text-2xl md:text-4xl text-onscrim leading-tight mb-3">{offer.title}</p>
+          <p className="text-onscrim/85 text-sm md:text-base leading-relaxed mb-4 md:mb-6">{offer.text}</p>
+          <span className="inline-block bg-onscrim-gold text-scrim px-6 py-3 text-sm font-medium tracking-wider group-hover:bg-onscrim-gold-light transition-colors">{offer.cta} →</span>
         </Link>
 
         <div className="absolute top-8 right-8 z-20 text-right">

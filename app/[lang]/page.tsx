@@ -3,6 +3,7 @@ import { getDictionary, hasLocale } from '../_i18n/dictionaries'
 import { notFound } from 'next/navigation'
 import Hero from '../_components/Hero'
 import CounterBar from '../_components/CounterBar'
+import OasisHomeOffer from '../_components/OasisHomeOffer'
 import SectionHeading from '../_components/SectionHeading'
 import ProjectCard from '../_components/ProjectCard'
 import CinematicTour from '../_components/CinematicTour'
@@ -52,6 +53,7 @@ export default async function HomePage({
   return (
     <>
       <CinematicTour lang={lang} />
+      <OasisHomeOffer lang={lang} />
       <CounterBar />
 
       {/* Projects */}
